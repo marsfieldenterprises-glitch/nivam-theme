@@ -1,0 +1,93 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "col-shop": {
+          "type": "link_column",
+          "settings": {
+            "heading": "Shop",
+            "link_1_label": "Face",
+            "link_1_url": "/pages/coming-soon",
+            "link_2_label": "Body",
+            "link_2_url": "/pages/coming-soon",
+            "link_3_label": "Soap bars",
+            "link_3_url": "/collections/soap-bars",
+            "link_4_label": "Gift sets",
+            "link_4_url": "/pages/coming-soon",
+            "link_5_label": "",
+            "link_5_url": "",
+            "link_6_label": "",
+            "link_6_url": ""
+          }
+        },
+        "col-about": {
+          "type": "link_column",
+          "settings": {
+            "heading": "About",
+            "link_1_label": "Our story",
+            "link_1_url": "/pages/our-story",
+            "link_2_label": "Ingredients",
+            "link_2_url": "/pages/ingredients",
+            "link_3_label": "Sustainability",
+            "link_3_url": "/pages/sustainability",
+            "link_4_label": "Journal",
+            "link_4_url": "/blogs/journal",
+            "link_5_label": "",
+            "link_5_url": "",
+            "link_6_label": "",
+            "link_6_url": ""
+          }
+        },
+        "col-care": {
+          "type": "link_column",
+          "settings": {
+            "heading": "Care",
+            "link_1_label": "Contact",
+            "link_1_url": "/pages/contact",
+            "link_2_label": "Shipping",
+            "link_2_url": "/pages/shipping",
+            "link_3_label": "Returns",
+            "link_3_url": "/pages/returns",
+            "link_4_label": "FAQ",
+            "link_4_url": "/pages/faq",
+            "link_5_label": "",
+            "link_5_url": "",
+            "link_6_label": "",
+            "link_6_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "col-shop",
+        "col-about",
+        "col-care"
+      ],
+      "settings": {
+        "footer_logo": "shopify://shop_images/nivam-logo-cream-transparent.png",
+        "footer_logo_width": 180,
+        "brand_description": "Herbal & natural skincare, crafted in small batches. Pure botanicals, nothing synthetic.",
+        "social_instagram": "https://www.instagram.com/nivam.in/",
+        "social_whatsapp": "+91-8882758463",
+        "social_facebook": "",
+        "newsletter_heading": "Get 10% off",
+        "newsletter_description": "Sign up and we'll send 10% off your first order — plus botanical notes & early access to new drops.",
+        "show_policy_links": true
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

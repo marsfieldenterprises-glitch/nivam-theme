@@ -1,0 +1,439 @@
+{{ 'customer.css' | asset_url | stylesheet_tag }}
+
+<style>
+/* ── Nivam Login Page ──────────────────────────────────────── */
+.nvm-auth-wrap {
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: calc(100vh - 120px);
+}
+@media (min-width: 900px) {
+  .nvm-auth-wrap { grid-template-columns: 1fr 1fr; }
+}
+
+/* Left brand panel */
+.nvm-auth-brand {
+  background: var(--forest-deep);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 64px 56px;
+  position: relative;
+  overflow: hidden;
+}
+.nvm-auth-brand::before {
+  content: '';
+  position: absolute;
+  top: -80px; right: -80px;
+  width: 320px; height: 320px;
+  border-radius: 50%;
+  background: rgba(184,146,62,0.06);
+  pointer-events: none;
+}
+.nvm-auth-brand::after {
+  content: '';
+  position: absolute;
+  bottom: -60px; left: -60px;
+  width: 240px; height: 240px;
+  border-radius: 50%;
+  background: rgba(184,146,62,0.05);
+  pointer-events: none;
+}
+@media (max-width: 899px) {
+  .nvm-auth-brand {
+    align-items: center;
+    text-align: center;
+    padding: 48px 24px;
+  }
+}
+.nvm-auth-brand__eyebrow {
+  font-family: 'Jost', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  color: var(--gold-soft);
+  margin-bottom: 20px;
+}
+.nvm-auth-brand__wordmark {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 48px;
+  font-weight: 500;
+  color: var(--cream);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  display: block;
+  margin-bottom: 6px;
+  line-height: 1;
+}
+.nvm-auth-brand__tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px;
+  font-weight: 300;
+  font-style: italic;
+  color: rgba(246,241,231,0.55);
+  letter-spacing: 0.06em;
+  margin-bottom: 48px;
+}
+.nvm-auth-brand__rule {
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+  margin-bottom: 40px;
+}
+@media (max-width: 899px) {
+  .nvm-auth-brand__rule { margin: 0 auto 32px; }
+}
+.nvm-auth-brand__promise {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+@media (max-width: 899px) {
+  .nvm-auth-brand__promise { align-items: center; }
+  .nvm-auth-brand__promise-item { justify-content: center; }
+}
+.nvm-auth-brand__promise-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.nvm-auth-brand__promise-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+.nvm-auth-brand__promise-text {
+  font-family: 'Jost', sans-serif;
+  font-size: 12px;
+  font-weight: 300;
+  color: rgba(246,241,231,0.65);
+  letter-spacing: 0.04em;
+}
+
+/* Right form panel */
+.nvm-auth-form-panel {
+  background: var(--cream);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 64px 32px;
+}
+.nvm-auth-form-box {
+  width: 100%;
+  max-width: 420px;
+}
+.nvm-auth-form-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  font-weight: 500;
+  color: var(--forest-ink);
+  margin-bottom: 6px;
+  line-height: 1.15;
+}
+.nvm-auth-form-sub {
+  font-family: 'Jost', sans-serif;
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--clay);
+  margin-bottom: 32px;
+}
+.nvm-auth-rule {
+  width: 36px; height: 2px;
+  background: var(--gold);
+  margin-bottom: 32px;
+}
+
+/* Form fields */
+.nvm-field {
+  position: relative;
+  margin-bottom: 18px;
+}
+.nvm-field input {
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--ivory);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-sm);
+  padding: 18px 16px 6px;
+  font-family: 'Jost', sans-serif;
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--ink);
+  outline: none;
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+  -webkit-appearance: none;
+}
+.nvm-field input:focus {
+  border-color: var(--forest);
+  box-shadow: 0 0 0 3px rgba(184,146,62,0.14);
+}
+.nvm-field label {
+  position: absolute;
+  left: 16px;
+  top: 12px;
+  font-family: 'Jost', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--clay);
+  pointer-events: none;
+  transition: all var(--dur) var(--ease);
+}
+.nvm-field input::placeholder { color: transparent; }
+.nvm-field input:focus::placeholder { color: var(--stone); }
+.nvm-field input:placeholder-shown + label {
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 13px;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 300;
+}
+.nvm-field input:focus + label,
+.nvm-field input:not(:placeholder-shown) + label {
+  top: 12px;
+  transform: none;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 500;
+}
+
+/* Buttons */
+.nvm-btn-primary {
+  width: 100%;
+  background: var(--forest);
+  color: var(--gold-soft);
+  font-family: 'Jost', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 16px 24px;
+  border: none;
+  border-radius: var(--r-xs);
+  cursor: pointer;
+  transition: all var(--dur) var(--ease);
+  margin-top: 8px;
+}
+.nvm-btn-primary:hover {
+  background: var(--forest-deep);
+  color: var(--gold);
+  box-shadow: var(--shadow-gold);
+}
+.nvm-auth-links {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 18px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.nvm-auth-link {
+  font-family: 'Jost', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--gold-deep);
+  text-decoration: none;
+  transition: color var(--dur) var(--ease);
+}
+.nvm-auth-link:hover { color: var(--forest); }
+.nvm-auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0;
+}
+.nvm-auth-divider::before,
+.nvm-auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.nvm-auth-divider__text {
+  font-family: 'Jost', sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--clay);
+  white-space: nowrap;
+}
+
+/* Error/success messages */
+.nvm-form-error {
+  background: rgba(184,62,62,0.08);
+  border: 1px solid rgba(184,62,62,0.25);
+  border-radius: var(--r-sm);
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  font-family: 'Jost', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: #8B2020;
+}
+.nvm-form-success {
+  background: rgba(45,74,45,0.08);
+  border: 1px solid rgba(45,74,45,0.25);
+  border-radius: var(--r-sm);
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  font-family: 'Jost', sans-serif;
+  font-size: 13px;
+  color: var(--forest);
+}
+
+/* Toggle between login and recover forms */
+.nvm-recover-section { display: none; }
+.nvm-login-section { display: block; }
+:target ~ .nvm-login-section { display: none; }
+.nvm-recover-section:target { display: block; }
+
+/* Shop login button wrapper */
+.nvm-shop-login-wrap { margin-bottom: 4px; }
+.nvm-shop-login-wrap [data-shopify-buttonize] {
+  width: 100% !important;
+  border-radius: var(--r-xs) !important;
+}
+</style>
+
+<div class="nvm-auth-wrap">
+
+  <!-- ── Left brand panel ── -->
+  <div class="nvm-auth-brand">
+    <span class="nvm-auth-brand__eyebrow">Welcome to</span>
+    <a href="/" class="nvm-auth-brand__wordmark">Nivam</a>
+    <span class="nvm-auth-brand__tagline">Handcrafted herbal skincare · Delhi</span>
+    <div class="nvm-auth-brand__rule"></div>
+    <div class="nvm-auth-brand__promise">
+      <div class="nvm-auth-brand__promise-item">
+        <span class="nvm-auth-brand__promise-dot"></span>
+        <span class="nvm-auth-brand__promise-text">Zero parabens. Zero SLS.</span>
+      </div>
+      <div class="nvm-auth-brand__promise-item">
+        <span class="nvm-auth-brand__promise-dot"></span>
+        <span class="nvm-auth-brand__promise-text">Zero synthetic fragrance.</span>
+      </div>
+      <div class="nvm-auth-brand__promise-item">
+        <span class="nvm-auth-brand__promise-dot"></span>
+        <span class="nvm-auth-brand__promise-text">Made to order. Always fresh.</span>
+      </div>
+      <div class="nvm-auth-brand__promise-item">
+        <span class="nvm-auth-brand__promise-dot"></span>
+        <span class="nvm-auth-brand__promise-text">Handcrafted in small batches.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Right form panel ── -->
+  <div class="nvm-auth-form-panel">
+    <div class="nvm-auth-form-box">
+
+      <!-- Recover password form -->
+      <div id="recover" class="nvm-recover-section" tabindex="-1">
+        <h1 class="nvm-auth-form-heading">Reset password</h1>
+        <p class="nvm-auth-form-sub">Enter your email and we'll send you a reset link.</p>
+        <div class="nvm-auth-rule"></div>
+        {%- form 'recover_customer_password' -%}
+          {%- assign recover_success = form.posted_successfully? -%}
+          {%- if recover_success -%}
+            <div class="nvm-form-success">
+              ✓ &nbsp;Reset link sent — check your inbox.
+            </div>
+          {%- endif -%}
+          {%- if form.errors -%}
+            <div class="nvm-form-error">{{ form.errors.messages.form }}</div>
+          {%- endif -%}
+          <div class="nvm-field">
+            <input type="email" name="email" id="RecoverEmail" autocorrect="off" autocapitalize="off" autocomplete="email" placeholder="Email address" {% if form.errors %}aria-invalid="true"{% endif %}>
+            <label for="RecoverEmail">Email address</label>
+          </div>
+          <button type="submit" class="nvm-btn-primary">Send reset link</button>
+          <div class="nvm-auth-links" style="justify-content:center;margin-top:16px;">
+            <a href="#login" class="nvm-auth-link">← Back to sign in</a>
+          </div>
+        {%- endform -%}
+      </div>
+
+      <!-- Login form -->
+      <div id="login" class="nvm-login-section" tabindex="-1">
+        <h1 class="nvm-auth-form-heading">Welcome back</h1>
+        <p class="nvm-auth-form-sub">Sign in to your Nivam account.</p>
+        <div class="nvm-auth-rule"></div>
+
+        {%- form 'customer_login', novalidate: 'novalidate' -%}
+          {%- if form.errors -%}
+            <div class="nvm-form-error">
+              Incorrect email or password. Please try again.
+            </div>
+          {%- endif -%}
+          {%- if recover_success -%}
+            <div class="nvm-form-success">✓ &nbsp;Password reset email sent.</div>
+          {%- endif -%}
+
+          {%- if shop.features.login_with_shop_classic_customer_accounts? -%}
+            <div class="nvm-shop-login-wrap">
+              {{ shop | login_button: hide_button: hide_shop_login_button }}
+            </div>
+            {%- unless hide_shop_login_button -%}
+              <div class="nvm-auth-divider">
+                <span class="nvm-auth-divider__text">or continue with email</span>
+              </div>
+            {%- endunless -%}
+          {%- endif -%}
+
+          <div class="nvm-field">
+            <input type="email" name="customer[email]" id="CustomerEmail" autocomplete="email" autocorrect="off" autocapitalize="off" placeholder="Email address" {% if form.errors contains 'form' %}aria-invalid="true"{% endif %}>
+            <label for="CustomerEmail">Email address</label>
+          </div>
+
+          {%- if form.password_needed -%}
+            <div class="nvm-field">
+              <input type="password" name="customer[password]" id="CustomerPassword" autocomplete="current-password" placeholder="Password" {% if form.errors contains 'form' %}aria-invalid="true"{% endif %}>
+              <label for="CustomerPassword">Password</label>
+            </div>
+          {%- endif -%}
+
+          <button type="submit" class="nvm-btn-primary">Sign in</button>
+
+          <div class="nvm-auth-links">
+            <a href="#recover" class="nvm-auth-link">Forgot password?</a>
+            <a href="{{ routes.account_register_url }}" class="nvm-auth-link">New here? Create account →</a>
+          </div>
+        {%- endform -%}
+
+        {%- if shop.checkout.guest_login -%}
+          <div class="nvm-auth-divider" style="margin-top:28px;">
+            <span class="nvm-auth-divider__text">or</span>
+          </div>
+          {%- form 'guest_login' -%}
+            <button type="submit" class="nvm-btn-primary" style="background:transparent;border:1px solid var(--border-strong);color:var(--forest-ink);">
+              Continue as guest
+            </button>
+          {%- endform -%}
+        {%- endif -%}
+      </div>
+
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main-login.name",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_shop_login_button",
+      "label": "t:sections.main-login.shop_login_button.enable",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

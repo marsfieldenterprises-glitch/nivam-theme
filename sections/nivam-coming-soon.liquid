@@ -1,0 +1,301 @@
+<section class="nvm-coming">
+  <div class="nvm-coming__bg" aria-hidden="true">
+    <svg class="nvm-coming__leaf nvm-coming__leaf--1" width="120" height="150" viewBox="0 0 32 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M16 2 C16 2 6 10 6 20 C6 28 10 34 16 38 C22 34 26 28 26 20 C26 10 16 2 16 2Z" stroke="#C9A961" stroke-width="0.6" fill="none"/>
+      <path d="M16 38 L16 2" stroke="#C9A961" stroke-width="0.4" opacity="0.5"/>
+    </svg>
+    <svg class="nvm-coming__leaf nvm-coming__leaf--2" width="90" height="112" viewBox="0 0 32 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M16 2 C16 2 6 10 6 20 C6 28 10 34 16 38 C22 34 26 28 26 20 C26 10 16 2 16 2Z" stroke="#C9A961" stroke-width="0.6" fill="none"/>
+      <path d="M16 38 L16 2" stroke="#C9A961" stroke-width="0.4" opacity="0.5"/>
+    </svg>
+  </div>
+
+  <div class="nvm-coming__inner">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="nvm-coming__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    {%- endif -%}
+    {%- if section.settings.heading != blank -%}
+      <h1 class="nvm-coming__heading">{{ section.settings.heading | escape }}</h1>
+    {%- endif -%}
+    <span class="nvm-coming__rule"></span>
+    {%- if section.settings.subtext != blank -%}
+      <p class="nvm-coming__subtext">{{ section.settings.subtext | escape }}</p>
+    {%- endif -%}
+
+    {%- if section.settings.show_newsletter -%}
+      <div class="nvm-coming__notify">
+        {%- if section.settings.notify_label != blank -%}
+          <p class="nvm-coming__notify-label">{{ section.settings.notify_label | escape }}</p>
+        {%- endif -%}
+        {% form 'customer', id: 'nvm-coming-newsletter' %}
+          <input type="hidden" name="contact[tags]" value="coming-soon-waitlist">
+          <div class="nvm-coming__form">
+            <input
+              type="email"
+              name="contact[email]"
+              class="nvm-coming__email"
+              placeholder="Email address"
+              autocorrect="off"
+              autocapitalize="off"
+              autocomplete="email"
+              aria-label="Email address"
+              required
+            >
+            <button type="submit" class="nvm-coming__btn">Notify me</button>
+          </div>
+          {%- if form.posted_successfully? -%}
+            <p class="nvm-coming__success">✓ You're on the list. We'll be in touch soon.</p>
+          {%- endif -%}
+          {%- if form.errors -%}
+            <p class="nvm-coming__error">{{ form.errors | default_errors }}</p>
+          {%- endif -%}
+        {% endform %}
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.cta_label != blank -%}
+      <a href="{{ section.settings.cta_link | default: '/collections/all' }}" class="nvm-coming__shop-link">
+        {{ section.settings.cta_label | escape }}
+      </a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+.nvm-coming {
+  position: relative;
+  background: #0E3A28;
+  min-height: 78vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 96px 24px;
+  overflow: hidden;
+}
+.nvm-coming__bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.nvm-coming__leaf {
+  position: absolute;
+  opacity: 0.10;
+}
+.nvm-coming__leaf--1 {
+  top: -20px;
+  right: 6%;
+  transform: rotate(18deg);
+}
+.nvm-coming__leaf--2 {
+  bottom: -10px;
+  left: 5%;
+  transform: rotate(-24deg);
+}
+.nvm-coming__inner {
+  position: relative;
+  max-width: 560px;
+  text-align: center;
+}
+.nvm-coming__eyebrow {
+  font-family: 'Jost', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  color: #C9A961;
+  margin: 0 0 20px;
+}
+.nvm-coming__heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(40px, 8vw, 68px);
+  font-weight: 500;
+  color: #F6F1E7;
+  line-height: 1.08;
+  margin: 0;
+}
+.nvm-coming__rule {
+  display: block;
+  width: 48px;
+  height: 2px;
+  background: #B8923E;
+  margin: 24px auto;
+}
+.nvm-coming__subtext {
+  font-family: 'Jost', sans-serif;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.75;
+  color: rgba(246, 241, 231, 0.72);
+  max-width: 460px;
+  margin: 0 auto;
+}
+.nvm-coming__notify {
+  margin-top: 36px;
+}
+.nvm-coming__notify-label {
+  font-family: 'Jost', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: rgba(246, 241, 231, 0.6);
+  margin: 0 0 14px;
+}
+.nvm-coming__form {
+  display: flex;
+  gap: 0;
+  max-width: 400px;
+  margin: 0 auto;
+  align-items: stretch;
+}
+.nvm-coming__email {
+  flex: 1;
+  min-width: 0;
+  background: transparent !important;
+  border: 1px solid rgba(246, 241, 231, 0.28) !important;
+  border-right: none !important;
+  border-radius: 2px 0 0 2px !important;
+  padding: 14px 16px !important;
+  font-family: 'Jost', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 300 !important;
+  color: #F6F1E7 !important;
+  outline: none !important;
+  transition: border-color 200ms ease !important;
+}
+.nvm-coming__email::placeholder {
+  color: rgba(246, 241, 231, 0.4) !important;
+}
+.nvm-coming__email:focus {
+  border-color: rgba(184, 146, 62, 0.7) !important;
+  box-shadow: none !important;
+}
+.nvm-coming__btn {
+  background-color: #B8923E !important;
+  color: #16291A !important;
+  border: 1px solid #B8923E !important;
+  border-radius: 0 2px 2px 0 !important;
+  padding: 14px 24px !important;
+  font-family: 'Jost', sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  cursor: pointer !important;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 200ms ease !important;
+}
+.nvm-coming__btn:hover {
+  background-color: #C9A961 !important;
+  border-color: #C9A961 !important;
+}
+.nvm-coming__success {
+  font-family: 'Jost', sans-serif;
+  font-size: 13px;
+  color: #C9A961;
+  margin: 14px 0 0;
+}
+.nvm-coming__error {
+  font-family: 'Jost', sans-serif;
+  font-size: 13px;
+  color: #e88;
+  margin: 14px 0 0;
+}
+.nvm-coming__shop-link {
+  display: inline-block;
+  margin-top: 32px;
+  font-family: 'Jost', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #F6F1E7;
+  text-decoration: none;
+  border-bottom: 1px solid #B8923E;
+  padding-bottom: 3px;
+  transition: color 200ms ease;
+}
+.nvm-coming__shop-link:hover {
+  color: #C9A961;
+}
+@media screen and (max-width: 640px) {
+  .nvm-coming__form {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .nvm-coming__email {
+    border-right: 1px solid rgba(246, 241, 231, 0.28) !important;
+    border-radius: 2px !important;
+  }
+  .nvm-coming__btn {
+    border-radius: 2px !important;
+    padding: 13px 24px !important;
+  }
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Coming Soon",
+  "tag": "section",
+  "class": "nivam-coming-soon",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Coming soon"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Something good is brewing"
+    },
+    {
+      "type": "textarea",
+      "id": "subtext",
+      "label": "Subtext",
+      "default": "We're handcrafting this collection right now — made to order, in small batches, in Delhi. Leave your email and we'll tell you the moment it's ready."
+    },
+    {
+      "type": "header",
+      "content": "Waitlist signup"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_newsletter",
+      "label": "Show email waitlist",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "notify_label",
+      "label": "Waitlist label",
+      "default": "Be the first to know"
+    },
+    {
+      "type": "header",
+      "content": "Shop link"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Link label",
+      "default": "Shop what's available"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Link",
+      "default": "/collections/all"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Coming Soon"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,197 @@
+{%- liquid
+  assign tint_cycle = 'a,b,c,d' | split: ','
+-%}
+
+<section class="nivam-tile-grid-section section-{{ section.id }}-padding">
+  <div class="page-width">
+    {%- if section.settings.eyebrow != blank or section.settings.heading != blank -%}
+      <div class="nivam-tile-grid__head">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="nivam-tile-grid__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="nivam-tile-grid__heading">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.subheading != blank -%}
+          <p class="nivam-tile-grid__subheading">{{ section.settings.subheading | escape }}</p>
+        {%- endif -%}
+        <span class="nivam-tile-grid__rule"></span>
+      </div>
+    {%- endif -%}
+
+    <ul
+      class="nivam-tile-grid__grid nivam-tile-grid__grid--{{ section.settings.columns_desktop }}"
+      role="list"
+    >
+      {%- for block in section.blocks -%}
+        {%- assign tint = forloop.index0 | modulo: 4 -%}
+        <li class="nivam-tile-grid__item" {{ block.shopify_attributes }}>
+          <a
+            href="{{ block.settings.link | default: '#' }}"
+            class="nivam-tile-grid__tile nivam-tile-grid__tile--tint-{{ tint_cycle[tint] }}"
+          >
+            {%- if block.settings.image != blank -%}
+              <div class="nivam-tile-grid__media">
+                {{
+                  block.settings.image
+                  | image_url: width: 600
+                  | image_tag:
+                    loading: 'lazy',
+                    widths: '300, 450, 600',
+                    sizes: '(min-width: 750px) 25vw, 50vw',
+                    class: 'nivam-tile-grid__img'
+                }}
+              </div>
+            {%- else -%}
+              <div class="nivam-tile-grid__media nivam-tile-grid__media--placeholder" aria-hidden="true"></div>
+            {%- endif -%}
+
+            <div class="nivam-tile-grid__overlay">
+              <span class="nivam-tile-grid__label">{{ block.settings.label | escape }}</span>
+              {%- if block.settings.sublabel != blank -%}
+                <span class="nivam-tile-grid__sublabel">{{ block.settings.sublabel | escape }}</span>
+              {%- endif -%}
+            </div>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.6 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.6 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{% schema %}
+{
+  "name": "Nivam Tile Grid",
+  "tag": "section",
+  "class": "section nivam-tile-grid-wrapper",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Find your match"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Shop by skin type"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Pick what your skin actually needs."
+    },
+    {
+      "type": "select",
+      "id": "columns_desktop",
+      "label": "Columns on desktop",
+      "options": [
+        { "value": "3", "label": "3" },
+        { "value": "4", "label": "4" }
+      ],
+      "default": "4"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 56
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Tile",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Tile image (square works best)"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Oily / Acne-prone"
+        },
+        {
+          "type": "text",
+          "id": "sublabel",
+          "label": "Sublabel (optional)"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Nivam Tile Grid — Skin Type",
+      "settings": {
+        "eyebrow": "Find your match",
+        "heading": "Shop by skin type",
+        "subheading": "Pick what your skin actually needs.",
+        "columns_desktop": "4"
+      },
+      "blocks": [
+        { "type": "tile", "settings": { "label": "Oily / Acne-prone", "sublabel": "Balance & clarify", "link": "/collections/oily-skin" } },
+        { "type": "tile", "settings": { "label": "Dry / Sensitive", "sublabel": "Calm & nourish", "link": "/collections/dry-skin" } },
+        { "type": "tile", "settings": { "label": "Combination", "sublabel": "Cool & refresh", "link": "/collections/combination-skin" } },
+        { "type": "tile", "settings": { "label": "Brightening", "sublabel": "Glow & even tone", "link": "/collections/brightening" } }
+      ]
+    },
+    {
+      "name": "Nivam Tile Grid — Ingredient",
+      "settings": {
+        "eyebrow": "The good stuff",
+        "heading": "Shop by ingredient",
+        "subheading": "Real botanicals, nothing synthetic.",
+        "columns_desktop": "4"
+      },
+      "blocks": [
+        { "type": "tile", "settings": { "label": "Neem", "sublabel": "Antibacterial", "link": "/collections/neem" } },
+        { "type": "tile", "settings": { "label": "Turmeric", "sublabel": "Brightening", "link": "/collections/turmeric" } },
+        { "type": "tile", "settings": { "label": "Charcoal", "sublabel": "Deep cleanse", "link": "/collections/charcoal" } },
+        { "type": "tile", "settings": { "label": "Sandalwood", "sublabel": "Luxury", "link": "/collections/sandalwood" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

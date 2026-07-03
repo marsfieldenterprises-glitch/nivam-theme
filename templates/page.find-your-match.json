@@ -1,0 +1,81 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "soap-finder": {
+      "type": "nivam-soap-finder",
+      "blocks": {
+        "result-neem": {
+          "type": "result",
+          "settings": {
+            "key": "neem",
+            "product": "nivam-neem-tulsi-bar",
+            "description": "Antibacterial neem and tulsi clear breakouts and control oil — your everyday bar for clearer skin.",
+            "button_label": "Shop this bar",
+            "title": "Neem & Tulsi Bar",
+            "link": "shopify://products/nivam-neem-tulsi-bar"
+          }
+        },
+        "result-kokum": {
+          "type": "result",
+          "settings": {
+            "key": "kokum",
+            "product": "kokum-butter-rose-nourish-bar",
+            "description": "Rich kokum butter deeply nourishes and softens very dry skin — also our most gift-ready bar.",
+            "button_label": "Shop this bar",
+            "title": "Kokum Butter & Rose Nourish Bar",
+            "link": "shopify://products/kokum-butter-rose-nourish-bar"
+          }
+        },
+        "result-oat": {
+          "type": "result",
+          "settings": {
+            "key": "oat",
+            "product": "oat-honey-calm-bar",
+            "description": "Fragrance-free oat and honey calm redness and soothe sensitive, reactive skin.",
+            "button_label": "Shop this bar",
+            "title": "Oat & Honey Calm Bar",
+            "link": "shopify://products/oat-honey-calm-bar"
+          }
+        },
+        "result-turmeric": {
+          "type": "result",
+          "settings": {
+            "key": "turmeric",
+            "product": "turmeric-coconut-milk-glow-bar",
+            "description": "Turmeric brightens and evens tone while coconut milk restores a natural glow.",
+            "button_label": "Shop this bar",
+            "title": "Turmeric & Coconut Milk Glow Bar",
+            "link": "shopify://products/turmeric-coconut-milk-glow-bar"
+          }
+        }
+      },
+      "block_order": [
+        "result-neem",
+        "result-kokum",
+        "result-oat",
+        "result-turmeric"
+      ],
+      "settings": {
+        "eyebrow": "Find your match",
+        "heading": "Let's find yours",
+        "subtext": "Answer two quick questions and we'll match you to the Nivam bar your skin will love — in under 30 seconds.",
+        "q1_label": "What best describes your skin?",
+        "q2_label": "What's your main concern?",
+        "reassure": "Made to order in Delhi · Free delivery over ₹499 · Cash on delivery available",
+        "padding_top": 32,
+        "padding_bottom": 44
+      }
+    }
+  },
+  "order": [
+    "soap-finder"
+  ]
+}

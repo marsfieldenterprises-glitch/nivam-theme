@@ -1,0 +1,98 @@
+<style>
+.nvm-returns-steps { background:var(--linen); padding:56px 24px; }
+.nvm-returns-steps__inner { max-width:720px; margin:0 auto; }
+.nvm-step-list { list-style:none; padding:0; margin:32px 0 0; display:flex; flex-direction:column; gap:20px; }
+.nvm-step {
+  display:flex; gap:20px; align-items:flex-start;
+  background:var(--ivory); border:1px solid var(--border);
+  border-radius:var(--r-md); padding:24px;
+}
+.nvm-step__num {
+  font-family:'Cormorant Garamond',serif; font-size:32px; font-weight:500;
+  color:var(--gold); line-height:1; flex-shrink:0; width:32px;
+}
+.nvm-step__title { font-family:'Jost',sans-serif; font-size:13px; font-weight:500; color:var(--forest-ink); margin-bottom:4px; text-transform:uppercase; letter-spacing:0.06em; }
+.nvm-step__desc { font-family:'Jost',sans-serif; font-size:13px; font-weight:300; color:var(--ink-soft); line-height:1.65; }
+</style>
+
+<section class="nvm-policy-hero">
+  <p class="nvm-ing-hero__eyebrow">Returns</p>
+  <h1 class="nvm-policy-hero__heading">Returns &amp; refunds</h1>
+  <p class="nvm-policy-hero__sub">We stand behind every product we make. Here's our straightforward policy.</p>
+</section>
+
+<section class="nvm-policy-body">
+  <div class="nvm-policy-body__inner">
+
+    <div class="nvm-policy-block">
+      <h2 class="nvm-policy-block__heading">Our policy at a glance</h2>
+      <div class="nvm-policy-highlight">Because every Nivam product is made fresh to order, we are unable to accept returns or exchanges on opened or used items. However, if your order arrives damaged, defective, or incorrect, we will make it right — no questions asked.</div>
+    </div>
+
+    <div class="nvm-policy-block">
+      <h2 class="nvm-policy-block__heading">Eligible for a replacement or refund</h2>
+      <table class="nvm-policy-table">
+        <thead><tr><th>Situation</th><th>Resolution</th></tr></thead>
+        <tbody>
+          <tr><td>Product arrived damaged or broken</td><td>Free replacement or full refund</td></tr>
+          <tr><td>Wrong product sent</td><td>Correct product sent + you keep the wrong one</td></tr>
+          <tr><td>Product has a quality defect</td><td>Free replacement or full refund</td></tr>
+          <tr><td>Order not delivered within 15 business days</td><td>Full refund</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="nvm-policy-block">
+      <h2 class="nvm-policy-block__heading">Not eligible for return</h2>
+      <table class="nvm-policy-table">
+        <thead><tr><th>Situation</th></tr></thead>
+        <tbody>
+          <tr><td>Change of mind after the order has been placed</td></tr>
+          <tr><td>Dislike of scent or texture (please check product descriptions carefully)</td></tr>
+          <tr><td>Allergic reactions — please review ingredient lists before ordering</td></tr>
+          <tr><td>Products that have been opened or used</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="nvm-policy-block">
+      <h2 class="nvm-policy-block__heading">Cancellations</h2>
+      <p>Orders can be cancelled within <strong>2 hours</strong> of placement, before production begins. To cancel, email us immediately at <a href="mailto:hello@nivamskin.com" style="color:var(--gold-deep);">hello@nivamskin.com</a> with your order number. Once production has begun, we are unable to cancel the order.</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="nvm-returns-steps">
+  <div class="nvm-returns-steps__inner">
+    <p class="nvm-section-eyebrow" style="text-align:center;">How to raise an issue</p>
+    <h2 class="nvm-section-heading" style="text-align:center;">If something is wrong</h2>
+    <ul class="nvm-step-list">
+      <li class="nvm-step">
+        <span class="nvm-step__num">1</span>
+        <div>
+          <div class="nvm-step__title">Contact us within 48 hours</div>
+          <p class="nvm-step__desc">Email <a href="mailto:hello@nivamskin.com" style="color:var(--gold-deep);">hello@nivamskin.com</a> with your order number and a description of the issue within 48 hours of delivery.</p>
+        </div>
+      </li>
+      <li class="nvm-step">
+        <span class="nvm-step__num">2</span>
+        <div>
+          <div class="nvm-step__title">Send a photo</div>
+          <p class="nvm-step__desc">Attach a clear photo of the product showing the damage or defect. This helps us understand the issue and improve our packaging.</p>
+        </div>
+      </li>
+      <li class="nvm-step">
+        <span class="nvm-step__num">3</span>
+        <div>
+          <div class="nvm-step__title">We respond within 24 hours</div>
+          <p class="nvm-step__desc">Our team will confirm your replacement or refund within one business day. Refunds are processed back to your original payment method within 5–7 business days.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Returns Page", "tag": "section", "class": "nivam-returns" }
+{% endschema %}

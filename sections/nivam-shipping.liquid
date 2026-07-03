@@ -1,0 +1,97 @@
+<style>
+.nvm-policy-hero { background:var(--forest-deep); padding:64px 24px; text-align:center; }
+.nvm-policy-hero__heading { font-family:'Cormorant Garamond',serif; font-size:clamp(34px,6vw,52px); font-weight:500; color:var(--cream); margin-bottom:14px; }
+.nvm-policy-hero__sub { font-family:'Jost',sans-serif; font-size:15px; font-weight:300; color:rgba(246,241,231,0.70); max-width:480px; margin:0 auto; }
+.nvm-policy-body { background:var(--cream); padding:64px 24px; }
+.nvm-policy-body__inner { max-width:720px; margin:0 auto; }
+.nvm-policy-block { margin-bottom:48px; }
+.nvm-policy-block__heading {
+  font-family:'Cormorant Garamond',serif; font-size:26px; font-weight:500;
+  color:var(--forest-ink); margin-bottom:16px; padding-bottom:12px;
+  border-bottom:1px solid var(--border-gold);
+}
+.nvm-policy-block p {
+  font-family:'Jost',sans-serif; font-size:14px; font-weight:300;
+  color:var(--ink-soft); line-height:1.75; margin-bottom:12px;
+}
+.nvm-policy-table { width:100%; border-collapse:collapse; margin:20px 0; }
+.nvm-policy-table th {
+  font-family:'Jost',sans-serif; font-size:10px; font-weight:500; text-transform:uppercase;
+  letter-spacing:0.12em; color:var(--clay); text-align:left; padding:10px 16px;
+  background:var(--linen); border-bottom:1px solid var(--border);
+}
+.nvm-policy-table td {
+  font-family:'Jost',sans-serif; font-size:13px; font-weight:300; color:var(--ink-soft);
+  padding:12px 16px; border-bottom:1px solid var(--border); vertical-align:top;
+}
+.nvm-policy-highlight {
+  background:var(--linen); border:1px solid var(--border-gold);
+  border-radius:var(--r-sm); padding:20px 24px; margin:20px 0;
+  font-family:'Jost',sans-serif; font-size:14px; font-weight:400;
+  color:var(--forest); line-height:1.65;
+}
+</style>
+
+<section class="nvm-policy-hero">
+  <p class="nvm-ing-hero__eyebrow">Shipping</p>
+  <h1 class="nvm-policy-hero__heading">Shipping &amp; delivery</h1>
+  <p class="nvm-policy-hero__sub">Everything you need to know about how your Nivam order reaches you.</p>
+</section>
+
+<section class="nvm-policy-body">
+  <div class="nvm-policy-body__inner">
+
+    <div class="nvm-policy-block">
+      <h2 class="nvm-policy-block__heading">Why delivery takes a little longer</h2>
+      <div class="nvm-policy-highlight">Every Nivam product is made fresh after you place your order. We do not keep pre-made stock — your order is crafted, cured where needed, and packaged specifically for you. This takes a little more time, but means you receive the freshest possible product.</div>
+      <p>We believe a product made today is worth waiting a few extra days for.</p>
+    </div>
+
+    <div class="nvm-policy-block">
+      <h2 class="nvm-policy-block__heading">Delivery timelines</h2>
+      <table class="nvm-policy-table">
+        <thead>
+          <tr><th>Stage</th><th>Time</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Product preparation &amp; quality check</td><td>3–5 business days</td></tr>
+          <tr><td>Packaging &amp; dispatch</td><td>1–2 business days</td></tr>
+          <tr><td>Delivery in metro cities (Delhi, Mumbai, Bengaluru, etc.)</td><td>2–3 business days</td></tr>
+          <tr><td>Delivery in non-metro cities</td><td>3–5 business days</td></tr>
+          <tr><td>Remote / rural areas</td><td>5–7 business days</td></tr>
+        </tbody>
+      </table>
+      <p>Orders placed before 12:00 PM on a business day are typically processed the same day. Orders placed after 12:00 PM or on weekends/holidays begin processing the next business day.</p>
+    </div>
+
+    <div class="nvm-policy-block">
+      <h2 class="nvm-policy-block__heading">Shipping charges</h2>
+      <table class="nvm-policy-table">
+        <thead>
+          <tr><th>Order value</th><th>Shipping charge</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Below ₹499</td><td>₹60</td></tr>
+          <tr><td>₹499 and above</td><td>Free</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="nvm-policy-block">
+      <h2 class="nvm-policy-block__heading">Tracking your order</h2>
+      <p>Once your order is dispatched, you will receive a tracking link via email and SMS. You can use this link to track your shipment in real time.</p>
+      <p>If you have not received a tracking update within 7 business days of placing your order, please contact us at <a href="mailto:hello@nivamskin.com" style="color:var(--gold-deep);">hello@nivamskin.com</a>.</p>
+    </div>
+
+    <div class="nvm-policy-block">
+      <h2 class="nvm-policy-block__heading">Delivery coverage</h2>
+      <p>We currently ship to all serviceable pin codes within India. We do not ship internationally at this time.</p>
+      <p>If your pin code is unserviceable, you will be notified at checkout and can provide an alternate delivery address.</p>
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Shipping Page", "tag": "section", "class": "nivam-shipping" }
+{% endschema %}

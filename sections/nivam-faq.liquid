@@ -1,0 +1,144 @@
+<style>
+.nvm-faq-hero { background:var(--forest-deep); padding:64px 24px; text-align:center; }
+.nvm-faq-hero__heading { font-family:'Cormorant Garamond',serif; font-size:clamp(36px,6vw,54px); font-weight:500; color:var(--cream); margin-bottom:16px; }
+.nvm-faq-hero__sub { font-family:'Jost',sans-serif; font-size:15px; font-weight:300; color:rgba(246,241,231,0.70); max-width:460px; margin:0 auto; }
+.nvm-faq-body { background:var(--cream); padding:64px 24px; }
+.nvm-faq-body__inner { max-width:720px; margin:0 auto; }
+.nvm-faq-group { margin-bottom:48px; }
+.nvm-faq-group__title {
+  font-family:'Jost',sans-serif; font-size:10px; font-weight:500; text-transform:uppercase;
+  letter-spacing:0.2em; color:var(--gold-deep); margin-bottom:20px; padding-bottom:10px;
+  border-bottom:1px solid var(--border-gold);
+}
+details.nvm-faq-item {
+  border-bottom:1px solid var(--border);
+  padding:0;
+}
+details.nvm-faq-item summary {
+  font-family:'Cormorant Garamond',serif;
+  font-size:19px;
+  font-weight:500;
+  color:var(--forest-ink);
+  padding:18px 40px 18px 0;
+  cursor:pointer;
+  position:relative;
+  list-style:none;
+  user-select:none;
+}
+details.nvm-faq-item summary::-webkit-details-marker { display:none; }
+details.nvm-faq-item summary::after {
+  content:'+';
+  position:absolute;
+  right:0;
+  top:50%;
+  transform:translateY(-50%);
+  font-family:'Jost',sans-serif;
+  font-size:20px;
+  font-weight:300;
+  color:var(--gold);
+  transition:transform var(--dur) var(--ease);
+}
+details.nvm-faq-item[open] summary::after {
+  content:'−';
+}
+.nvm-faq-item__answer {
+  font-family:'Jost',sans-serif;
+  font-size:14px;
+  font-weight:300;
+  color:var(--ink-soft);
+  line-height:1.75;
+  padding:0 40px 20px 0;
+}
+.nvm-faq-contact { background:var(--linen); padding:48px 24px; text-align:center; }
+.nvm-faq-contact__heading { font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:500; color:var(--forest-ink); margin-bottom:12px; }
+.nvm-faq-contact__sub { font-family:'Jost',sans-serif; font-size:14px; font-weight:300; color:var(--ink-soft); margin-bottom:24px; }
+</style>
+
+<section class="nvm-faq-hero">
+  <p class="nvm-ing-hero__eyebrow">FAQ</p>
+  <h1 class="nvm-faq-hero__heading">Questions &amp; answers</h1>
+  <p class="nvm-faq-hero__sub">Everything you'd like to know about Nivam products, ingredients, and orders.</p>
+</section>
+
+<section class="nvm-faq-body">
+  <div class="nvm-faq-body__inner">
+
+    <div class="nvm-faq-group">
+      <div class="nvm-faq-group__title">About our products</div>
+
+      <details class="nvm-faq-item">
+        <summary>Are Nivam products 100% natural?</summary>
+        <div class="nvm-faq-item__answer">Yes. Every ingredient in a Nivam product comes from a natural source. We use no synthetic fragrance, no artificial colour, no parabens, and no SLS. The ingredient list on every product page is the full, transparent list — nothing hidden.</div>
+      </details>
+
+      <details class="nvm-faq-item">
+        <summary>Are your products safe for sensitive skin?</summary>
+        <div class="nvm-faq-item__answer">Most Nivam products are formulated to be gentle. The Rice &amp; Honey Calm Bar is specifically designed for sensitive and reactive skin and is completely fragrance-free. If you have a known allergy to a specific ingredient, please check the full ingredient list on the product page before purchasing.</div>
+      </details>
+
+      <details class="nvm-faq-item">
+        <summary>How long does one soap bar last?</summary>
+        <div class="nvm-faq-item__answer">With proper care (a well-drained soap dish, not left in standing water), a Nivam bar lasts 4–6 weeks with daily use. Letting the bar dry between uses significantly extends its life.</div>
+      </details>
+
+      <details class="nvm-faq-item">
+        <summary>Can I use these soaps on my face?</summary>
+        <div class="nvm-faq-item__answer">Yes. All Nivam face bars are pH-balanced and gentle enough for daily facial use. The Neem &amp; Lemon Peel Bar, Rice &amp; Honey Calm Bar, Turmeric &amp; Coconut Milk Bar, and Sandalwood &amp; Saffron Bar are all suitable for the face. The Coffee &amp; Coconut Body Scrub Bar is intended for body use only.</div>
+      </details>
+
+      <details class="nvm-faq-item">
+        <summary>Do your products have a scent?</summary>
+        <div class="nvm-faq-item__answer">Yes — a natural one from the ingredients themselves. There is no synthetic fragrance added. The Neem bar has a mild herbal scent; the Sandalwood bar has a warm, woody aroma from real sandalwood. The Rice &amp; Honey Calm Bar is completely fragrance-free.</div>
+      </details>
+    </div>
+
+    <div class="nvm-faq-group">
+      <div class="nvm-faq-group__title">Orders &amp; delivery</div>
+
+      <details class="nvm-faq-item">
+        <summary>Why does delivery take longer than usual?</summary>
+        <div class="nvm-faq-item__answer">Every Nivam product is made to order — we do not keep pre-made stock. After you place an order, we make it fresh, cure it where needed, package it, and dispatch. This takes 5–7 business days. It's longer than an Amazon delivery, but it means you receive a product made specifically for you — not one that's been sitting in a warehouse for months.</div>
+      </details>
+
+      <details class="nvm-faq-item">
+        <summary>Do you offer free shipping?</summary>
+        <div class="nvm-faq-item__answer">Yes. Complimentary delivery is available on all orders above ₹499. Orders below ₹499 attract a nominal shipping charge of ₹60.</div>
+      </details>
+
+      <details class="nvm-faq-item">
+        <summary>Do you ship across India?</summary>
+        <div class="nvm-faq-item__answer">Yes, we ship to all serviceable pin codes across India. Delivery timelines may vary slightly for remote locations.</div>
+      </details>
+
+      <details class="nvm-faq-item">
+        <summary>Can I track my order?</summary>
+        <div class="nvm-faq-item__answer">Yes. Once your order is dispatched, you'll receive a tracking link via email and SMS. You can also track your order using the link in your order confirmation email.</div>
+      </details>
+    </div>
+
+    <div class="nvm-faq-group">
+      <div class="nvm-faq-group__title">Returns &amp; gifting</div>
+
+      <details class="nvm-faq-item">
+        <summary>Can I return or exchange a product?</summary>
+        <div class="nvm-faq-item__answer">Since each product is made fresh to order, we do not accept returns on opened or used products. However, if you receive a damaged or incorrect item, we will replace it immediately. Please contact us within 48 hours of delivery with a photo of the issue.</div>
+      </details>
+
+      <details class="nvm-faq-item">
+        <summary>Do you offer gift packaging?</summary>
+        <div class="nvm-faq-item__answer">Yes. The Kokum Butter &amp; Rose Bar and Sandalwood &amp; Saffron Bar come in gift-ready packaging. We also offer a gift note option at checkout — simply add your message in the order notes and we'll include a handwritten card.</div>
+      </details>
+    </div>
+
+  </div>
+</section>
+
+<section class="nvm-faq-contact">
+  <h2 class="nvm-faq-contact__heading">Still have a question?</h2>
+  <p class="nvm-faq-contact__sub">We typically respond within a few hours on weekdays.</p>
+  <a href="/pages/contact" class="nvm-btn-gold">Get in touch</a>
+</section>
+
+{% schema %}
+{ "name": "FAQ Page", "tag": "section", "class": "nivam-faq" }
+{% endschema %}

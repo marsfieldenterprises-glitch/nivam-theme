@@ -1,0 +1,102 @@
+{%- liquid
+  assign icon = ''
+-%}
+
+<section class="nivam-trust-badges">
+  <div class="page-width">
+    <ul class="nivam-trust-badges__row" role="list">
+      {%- for block in section.blocks -%}
+        <li class="nivam-trust-badges__item" {{ block.shopify_attributes }}>
+          <span class="nivam-trust-badges__icon" aria-hidden="true">
+            {%- case block.settings.icon -%}
+              {%- when 'shipping' -%}
+                <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1.5 5h14v11h-14z"/>
+                  <path d="M15.5 9h4l3 3.5V16h-7z"/>
+                  <circle cx="6" cy="19" r="2"/>
+                  <circle cx="18.5" cy="19" r="2"/>
+                </svg>
+              {%- when 'cod' -%}
+                <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="6" width="22" height="14" rx="2"/>
+                  <circle cx="13" cy="13" r="3.2"/>
+                  <path d="M5.5 9.5v7M20.5 9.5v7"/>
+                </svg>
+              {%- when 'returns' -%}
+                <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 8a9 9 0 1 1-1.5 5"/>
+                  <path d="M2 4v4h4"/>
+                </svg>
+              {%- when 'secure' -%}
+                <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M13 2.5 4 6v6c0 5 3.8 8.8 9 11.5 5.2-2.7 9-6.5 9-11.5V6z"/>
+                  <path d="M9.5 13l2.3 2.3L16.5 10.5"/>
+                </svg>
+              {%- when 'location' -%}
+                <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M13 23s7.5-6.4 7.5-12.5A7.5 7.5 0 0 0 5.5 10.5C5.5 16.6 13 23 13 23z"/>
+                  <circle cx="13" cy="10.5" r="2.6"/>
+                </svg>
+              {%- else -%}
+                <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="13" cy="13" r="10"/>
+                  <path d="M8.5 13l3 3 6-6.5"/>
+                </svg>
+            {%- endcase -%}
+          </span>
+          <span class="nivam-trust-badges__label">{{ block.settings.label | escape }}</span>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Trust Badges",
+  "tag": "section",
+  "class": "section nivam-trust-badges-section",
+  "max_blocks": 6,
+  "settings": [],
+  "blocks": [
+    {
+      "type": "badge",
+      "name": "Badge",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "shipping", "label": "Free shipping (truck)" },
+            { "value": "cod", "label": "Cash on delivery" },
+            { "value": "returns", "label": "Returns (arrow)" },
+            { "value": "secure", "label": "Secure (shield)" },
+            { "value": "location", "label": "Location pin" },
+            { "value": "check", "label": "Check mark" }
+          ],
+          "default": "shipping"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Free Shipping"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Trust Badges",
+      "blocks": [
+        { "type": "badge", "settings": { "icon": "shipping", "label": "Free Shipping" } },
+        { "type": "badge", "settings": { "icon": "cod", "label": "Cash on Delivery" } },
+        { "type": "badge", "settings": { "icon": "returns", "label": "7-Day Returns" } },
+        { "type": "badge", "settings": { "icon": "secure", "label": "Secure Checkout" } },
+        { "type": "badge", "settings": { "icon": "location", "label": "Made in Delhi" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

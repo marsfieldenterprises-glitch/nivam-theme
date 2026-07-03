@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "faq": {
+      "type": "nivam-faq",
+      "settings": {}
+    }
+  },
+  "order": ["faq"]
+}

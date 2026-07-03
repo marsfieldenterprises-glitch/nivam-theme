@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "shipping": {
+      "type": "nivam-shipping",
+      "settings": {}
+    }
+  },
+  "order": ["shipping"]
+}

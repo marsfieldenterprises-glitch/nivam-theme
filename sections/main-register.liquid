@@ -1,0 +1,279 @@
+{{ 'customer.css' | asset_url | stylesheet_tag }}
+
+<style>
+/* ── Nivam Register Page ── */
+.nvm-auth-wrap {
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: calc(100vh - 120px);
+}
+@media (min-width: 900px) {
+  .nvm-auth-wrap { grid-template-columns: 1fr 1fr; }
+}
+.nvm-auth-brand {
+  background: var(--forest-deep);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 64px 56px;
+  position: relative;
+  overflow: hidden;
+}
+.nvm-auth-brand::before {
+  content: '';
+  position: absolute;
+  top: -80px; right: -80px;
+  width: 320px; height: 320px;
+  border-radius: 50%;
+  background: rgba(184,146,62,0.06);
+  pointer-events: none;
+}
+.nvm-auth-brand::after {
+  content: '';
+  position: absolute;
+  bottom: -60px; left: -60px;
+  width: 240px; height: 240px;
+  border-radius: 50%;
+  background: rgba(184,146,62,0.05);
+  pointer-events: none;
+}
+@media (max-width: 899px) {
+  .nvm-auth-brand { align-items: center; text-align: center; padding: 48px 24px; }
+}
+.nvm-auth-brand__eyebrow {
+  font-family: 'Jost', sans-serif; font-size: 10px; font-weight: 500;
+  text-transform: uppercase; letter-spacing: 0.28em; color: var(--gold-soft); margin-bottom: 20px;
+}
+.nvm-auth-brand__wordmark {
+  font-family: 'Cormorant Garamond', serif; font-size: 48px; font-weight: 500;
+  color: var(--cream); letter-spacing: 0.18em; text-transform: uppercase;
+  text-decoration: none; display: block; margin-bottom: 6px; line-height: 1;
+}
+.nvm-auth-brand__tagline {
+  font-family: 'Cormorant Garamond', serif; font-size: 15px; font-weight: 300;
+  font-style: italic; color: rgba(246,241,231,0.55); letter-spacing: 0.06em; margin-bottom: 48px;
+}
+.nvm-auth-brand__rule { width: 40px; height: 1px; background: var(--gold); margin-bottom: 40px; }
+@media (max-width: 899px) { .nvm-auth-brand__rule { margin: 0 auto 32px; } }
+
+/* Perks list */
+.nvm-reg-perks { display: flex; flex-direction: column; gap: 16px; }
+@media (max-width: 899px) { .nvm-reg-perks { align-items: center; } }
+.nvm-reg-perk { display: flex; align-items: flex-start; gap: 12px; }
+@media (max-width: 899px) { .nvm-reg-perk { justify-content: center; } }
+.nvm-reg-perk__icon {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: rgba(184,146,62,0.15);
+  border: 1px solid rgba(184,146,62,0.3);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.nvm-reg-perk__icon svg { stroke: var(--gold-soft); }
+.nvm-reg-perk__text { display: flex; flex-direction: column; gap: 1px; }
+.nvm-reg-perk__title {
+  font-family: 'Jost', sans-serif; font-size: 12px; font-weight: 500;
+  color: var(--cream); letter-spacing: 0.02em;
+}
+.nvm-reg-perk__desc {
+  font-family: 'Jost', sans-serif; font-size: 11px; font-weight: 300;
+  color: rgba(246,241,231,0.55);
+}
+
+/* Form panel */
+.nvm-auth-form-panel {
+  background: var(--cream);
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: center;
+  padding: 64px 32px;
+}
+.nvm-auth-form-box { width: 100%; max-width: 420px; }
+.nvm-auth-form-heading {
+  font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 500;
+  color: var(--forest-ink); margin-bottom: 6px; line-height: 1.15;
+}
+.nvm-auth-form-sub {
+  font-family: 'Jost', sans-serif; font-size: 13px; font-weight: 300;
+  color: var(--clay); margin-bottom: 32px;
+}
+.nvm-auth-rule { width: 36px; height: 2px; background: var(--gold); margin-bottom: 32px; }
+.nvm-field { position: relative; margin-bottom: 18px; }
+.nvm-field input {
+  width: 100%; box-sizing: border-box;
+  background: var(--ivory); border: 1px solid var(--border-strong);
+  border-radius: var(--r-sm); padding: 18px 16px 6px;
+  font-family: 'Jost', sans-serif; font-size: 14px; font-weight: 300;
+  color: var(--ink); outline: none;
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+  -webkit-appearance: none;
+}
+.nvm-field input:focus {
+  border-color: var(--forest); box-shadow: 0 0 0 3px rgba(184,146,62,0.14);
+}
+.nvm-field label {
+  position: absolute; left: 16px; top: 12px;
+  font-family: 'Jost', sans-serif; font-size: 10px; font-weight: 500;
+  text-transform: uppercase; letter-spacing: 0.1em; color: var(--clay);
+  pointer-events: none; transition: all var(--dur) var(--ease);
+}
+.nvm-field input::placeholder { color: transparent; }
+.nvm-field input:focus::placeholder { color: var(--stone); }
+.nvm-field input:placeholder-shown + label {
+  top: 50%; transform: translateY(-50%);
+  font-size: 13px; text-transform: none; letter-spacing: 0; font-weight: 300;
+}
+.nvm-field input:focus + label,
+.nvm-field input:not(:placeholder-shown) + label {
+  top: 12px; transform: none;
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 500;
+}
+.nvm-name-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.nvm-btn-primary {
+  width: 100%; background: var(--forest); color: var(--gold-soft);
+  font-family: 'Jost', sans-serif; font-size: 12px; font-weight: 500;
+  text-transform: uppercase; letter-spacing: 0.12em; padding: 16px 24px;
+  border: none; border-radius: var(--r-xs); cursor: pointer;
+  transition: all var(--dur) var(--ease); margin-top: 8px;
+}
+.nvm-btn-primary:hover {
+  background: var(--forest-deep); color: var(--gold); box-shadow: var(--shadow-gold);
+}
+.nvm-auth-links {
+  display: flex; justify-content: center; align-items: center;
+  margin-top: 18px; gap: 8px;
+}
+.nvm-auth-link {
+  font-family: 'Jost', sans-serif; font-size: 12px; font-weight: 400;
+  color: var(--gold-deep); text-decoration: none; transition: color var(--dur) var(--ease);
+}
+.nvm-auth-link:hover { color: var(--forest); }
+.nvm-form-error {
+  background: rgba(184,62,62,0.08); border: 1px solid rgba(184,62,62,0.25);
+  border-radius: var(--r-sm); padding: 12px 16px; margin-bottom: 18px;
+  font-family: 'Jost', sans-serif; font-size: 13px; color: #8B2020;
+}
+.nvm-field-error {
+  font-family: 'Jost', sans-serif; font-size: 11px; color: #8B2020;
+  margin-top: 4px; display: block;
+}
+.nvm-terms-note {
+  font-family: 'Jost', sans-serif; font-size: 11px; font-weight: 300;
+  color: var(--clay); text-align: center; margin-top: 16px; line-height: 1.6;
+}
+</style>
+
+<div class="nvm-auth-wrap">
+
+  <!-- ── Left brand panel ── -->
+  <div class="nvm-auth-brand">
+    <span class="nvm-auth-brand__eyebrow">Join</span>
+    <a href="/" class="nvm-auth-brand__wordmark">Nivam</a>
+    <span class="nvm-auth-brand__tagline">Handcrafted herbal skincare · Delhi</span>
+    <div class="nvm-auth-brand__rule"></div>
+    <div class="nvm-reg-perks">
+      <div class="nvm-reg-perk">
+        <div class="nvm-reg-perk__icon">
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="2,6.5 5,9.5 11,3.5"/></svg>
+        </div>
+        <div class="nvm-reg-perk__text">
+          <span class="nvm-reg-perk__title">Order tracking</span>
+          <span class="nvm-reg-perk__desc">See your order status in real time</span>
+        </div>
+      </div>
+      <div class="nvm-reg-perk">
+        <div class="nvm-reg-perk__icon">
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="2,6.5 5,9.5 11,3.5"/></svg>
+        </div>
+        <div class="nvm-reg-perk__text">
+          <span class="nvm-reg-perk__title">Order history</span>
+          <span class="nvm-reg-perk__desc">Reorder your favourites in one click</span>
+        </div>
+      </div>
+      <div class="nvm-reg-perk">
+        <div class="nvm-reg-perk__icon">
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="2,6.5 5,9.5 11,3.5"/></svg>
+        </div>
+        <div class="nvm-reg-perk__text">
+          <span class="nvm-reg-perk__title">Saved addresses</span>
+          <span class="nvm-reg-perk__desc">Faster checkout every time</span>
+        </div>
+      </div>
+      <div class="nvm-reg-perk">
+        <div class="nvm-reg-perk__icon">
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="2,6.5 5,9.5 11,3.5"/></svg>
+        </div>
+        <div class="nvm-reg-perk__text">
+          <span class="nvm-reg-perk__title">Early access</span>
+          <span class="nvm-reg-perk__desc">New bars and seasonal drops first</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Right form panel ── -->
+  <div class="nvm-auth-form-panel">
+    <div class="nvm-auth-form-box">
+      <h1 class="nvm-auth-form-heading">Create account</h1>
+      <p class="nvm-auth-form-sub">Join Nivam and shop cleaner skincare.</p>
+      <div class="nvm-auth-rule"></div>
+
+      {%- form 'create_customer', novalidate: 'novalidate' -%}
+        {%- if form.errors -%}
+          <div class="nvm-form-error">
+            {%- for field in form.errors -%}
+              {%- if field == 'form' -%}
+                {{ form.errors.messages[field] }}
+              {%- else -%}
+                {{ form.errors.translated_fields[field] | capitalize }} {{ form.errors.messages[field] }}.
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+        <div class="nvm-name-row">
+          <div class="nvm-field">
+            <input type="text" name="customer[first_name]" id="RegisterForm-FirstName" {% if form.first_name %}value="{{ form.first_name }}"{% endif %} autocomplete="given-name" placeholder="First name">
+            <label for="RegisterForm-FirstName">First name</label>
+          </div>
+          <div class="nvm-field">
+            <input type="text" name="customer[last_name]" id="RegisterForm-LastName" {% if form.last_name %}value="{{ form.last_name }}"{% endif %} autocomplete="family-name" placeholder="Last name">
+            <label for="RegisterForm-LastName">Last name</label>
+          </div>
+        </div>
+
+        <div class="nvm-field">
+          <input type="email" name="customer[email]" id="RegisterForm-email" {% if form.email %}value="{{ form.email }}"{% endif %} spellcheck="false" autocapitalize="off" autocomplete="email" aria-required="true" placeholder="Email address" {% if form.errors contains 'email' %}aria-invalid="true" aria-describedby="RegisterForm-email-error"{% endif %}>
+          <label for="RegisterForm-email">Email address</label>
+          {%- if form.errors contains 'email' -%}
+            <span id="RegisterForm-email-error" class="nvm-field-error">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}.</span>
+          {%- endif -%}
+        </div>
+
+        <div class="nvm-field">
+          <input type="password" name="customer[password]" id="RegisterForm-password" aria-required="true" placeholder="Password" {% if form.errors contains 'password' %}aria-invalid="true" aria-describedby="RegisterForm-password-error"{% endif %}>
+          <label for="RegisterForm-password">Password</label>
+          {%- if form.errors contains 'password' -%}
+            <span id="RegisterForm-password-error" class="nvm-field-error">{{ form.errors.translated_fields.password | capitalize }} {{ form.errors.messages.password }}.</span>
+          {%- endif -%}
+        </div>
+
+        <button type="submit" class="nvm-btn-primary">Create account</button>
+
+        <p class="nvm-terms-note">
+          By creating an account you agree to our <a href="/policies/privacy-policy" class="nvm-auth-link">Privacy Policy</a>.
+        </p>
+      {%- endform -%}
+
+      <div class="nvm-auth-links" style="margin-top:24px;border-top:1px solid var(--border);padding-top:20px;">
+        <a href="{{ routes.account_login_url }}" class="nvm-auth-link">Already have an account? Sign in →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main-register.name",
+  "settings": []
+}
+{% endschema %}

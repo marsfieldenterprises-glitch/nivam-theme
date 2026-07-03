@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "returns": {
+      "type": "nivam-returns",
+      "settings": {}
+    }
+  },
+  "order": ["returns"]
+}

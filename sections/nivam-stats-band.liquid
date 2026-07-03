@@ -1,0 +1,181 @@
+<section class="nivam-stats-band section-{{ section.id }}-padding" data-nivam-stats>
+  <div class="page-width">
+    {%- if section.settings.eyebrow != blank or section.settings.heading != blank -%}
+      <div class="nivam-stats-band__head">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="nivam-stats-band__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="nivam-stats-band__heading">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <ul class="nivam-stats-band__grid" role="list">
+      {%- for block in section.blocks -%}
+        <li class="nivam-stats-band__item" {{ block.shopify_attributes }}>
+          <span class="nivam-stats-band__number">
+            {%- if block.settings.prefix != blank -%}<span class="nivam-stats-band__affix">{{ block.settings.prefix | escape }}</span>{%- endif -%}
+            <span
+              class="nivam-stats-band__value"
+              data-nivam-count="{{ block.settings.number | escape }}"
+            >{{ block.settings.number | escape }}</span>
+            {%- if block.settings.suffix != blank -%}<span class="nivam-stats-band__affix">{{ block.settings.suffix | escape }}</span>{%- endif -%}
+          </span>
+          <span class="nivam-stats-band__label">{{ block.settings.label | escape }}</span>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.65 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.65 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<script>
+(function () {
+  var band = document.currentScript.previousElementSibling;
+  while (band && !band.hasAttribute('data-nivam-stats')) {
+    band = band.previousElementSibling;
+  }
+  if (!band) return;
+
+  function animate(el) {
+    var raw = el.getAttribute('data-nivam-count') || '';
+    var target = parseInt(raw.replace(/[^0-9]/g, ''), 10);
+    if (isNaN(target)) return;
+    var hasComma = raw.indexOf(',') > -1;
+    var duration = 1600;
+    var start = null;
+
+    function fmt(n) {
+      return hasComma ? n.toLocaleString('en-IN') : String(n);
+    }
+    function step(ts) {
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(Math.floor(eased * target));
+      if (p < 1) {
+        requestAnimationFrame(step);
+      } else {
+        el.textContent = fmt(target);
+      }
+    }
+    el.textContent = fmt(0);
+    requestAnimationFrame(step);
+  }
+
+  var counted = false;
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting && !counted) {
+        counted = true;
+        band.querySelectorAll('[data-nivam-count]').forEach(animate);
+        obs.disconnect();
+      }
+    });
+  }, { threshold: 0.4 });
+
+  obs.observe(band);
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Nivam Stats Band",
+  "tag": "section",
+  "class": "section nivam-stats-band-wrapper",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "The proof"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Trusted by skin across India"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat",
+      "settings": [
+        {
+          "type": "text",
+          "id": "prefix",
+          "label": "Prefix (optional)"
+        },
+        {
+          "type": "text",
+          "id": "number",
+          "label": "Number",
+          "info": "Digits only for the count-up (commas allowed, e.g. 2,000).",
+          "default": "500"
+        },
+        {
+          "type": "text",
+          "id": "suffix",
+          "label": "Suffix (optional)",
+          "default": "+"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Batches made"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Nivam Stats Band",
+      "blocks": [
+        { "type": "stat", "settings": { "number": "500", "suffix": "+", "label": "Batches made by hand" } },
+        { "type": "stat", "settings": { "number": "2,000", "suffix": "+", "label": "Orders shipped across India" } },
+        { "type": "stat", "settings": { "number": "300", "suffix": "+", "label": "5-star reviews" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

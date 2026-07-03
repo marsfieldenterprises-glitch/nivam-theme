@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "our-story": {
+      "type": "nivam-our-story",
+      "settings": {}
+    }
+  },
+  "order": ["our-story"]
+}

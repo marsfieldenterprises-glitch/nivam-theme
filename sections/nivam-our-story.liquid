@@ -1,0 +1,281 @@
+<style>
+.nvm-story-hero {
+  background: var(--forest-deep);
+  padding: 80px 24px;
+  text-align: center;
+}
+.nvm-story-hero__eyebrow {
+  font-family: 'Jost', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--gold-soft);
+  margin-bottom: 20px;
+}
+.nvm-story-hero__heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(40px, 8vw, 64px);
+  font-weight: 500;
+  color: var(--cream);
+  line-height: 1.1;
+  margin-bottom: 24px;
+}
+.nvm-story-hero__sub {
+  font-family: 'Jost', sans-serif;
+  font-size: 16px;
+  font-weight: 300;
+  color: rgba(246,241,231,0.70);
+  max-width: 520px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+.nvm-gold-rule {
+  width: 48px;
+  height: 2px;
+  background: var(--gold);
+  margin: 20px auto 0;
+}
+.nvm-story-origin {
+  background: var(--cream);
+  padding: 72px 24px;
+  text-align: center;
+}
+.nvm-story-origin__inner { max-width: 680px; margin: 0 auto; }
+.nvm-section-eyebrow {
+  font-family: 'Jost', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--gold-deep);
+  margin-bottom: 14px;
+}
+.nvm-section-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(32px, 5vw, 46px);
+  font-weight: 500;
+  color: var(--forest-ink);
+  line-height: 1.15;
+  margin-bottom: 24px;
+}
+.nvm-section-body {
+  font-family: 'Jost', sans-serif;
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--ink-soft);
+  line-height: 1.75;
+}
+.nvm-sanskrit-box {
+  background: var(--linen);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--r-md);
+  padding: 32px 40px;
+  margin: 40px auto;
+  max-width: 480px;
+  text-align: center;
+}
+.nvm-sanskrit-word {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 48px;
+  font-weight: 300;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+  display: block;
+  margin-bottom: 8px;
+}
+.nvm-sanskrit-meaning {
+  font-family: 'Jost', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--clay);
+}
+.nvm-story-promise {
+  background: var(--linen);
+  padding: 72px 24px;
+}
+.nvm-story-promise__inner { max-width: 900px; margin: 0 auto; text-align: center; }
+.nvm-zeros-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-top: 48px;
+}
+@media (min-width: 750px) {
+  .nvm-zeros-grid { grid-template-columns: repeat(4, 1fr); gap: 24px; }
+}
+.nvm-zero-card {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 28px 16px;
+  text-align: center;
+}
+.nvm-zero-card__label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--forest);
+  margin-bottom: 10px;
+  display: block;
+}
+.nvm-zero-card__value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--forest-deep);
+  line-height: 1.1;
+}
+.nvm-story-craft {
+  background: var(--cream);
+  padding: 72px 24px;
+}
+.nvm-craft-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+  max-width: 900px;
+  margin: 48px auto 0;
+}
+@media (min-width: 750px) { .nvm-craft-grid { grid-template-columns: repeat(3, 1fr); } }
+.nvm-craft-item { text-align: center; }
+.nvm-craft-icon {
+  font-size: 28px;
+  display: block;
+  margin-bottom: 14px;
+}
+.nvm-craft-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--forest-ink);
+  margin-bottom: 10px;
+}
+.nvm-craft-desc {
+  font-family: 'Jost', sans-serif;
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--ink-soft);
+  line-height: 1.7;
+}
+.nvm-story-cta {
+  background: var(--forest-deep);
+  padding: 64px 24px;
+  text-align: center;
+}
+.nvm-story-cta__heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(28px, 5vw, 42px);
+  font-weight: 500;
+  color: var(--cream);
+  margin-bottom: 24px;
+}
+.nvm-btn-gold {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--forest-ink);
+  font-family: 'Jost', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 14px 36px;
+  border-radius: var(--r-xs);
+  text-decoration: none;
+  transition: all var(--dur) var(--ease);
+}
+.nvm-btn-gold:hover { background: var(--gold-deep); color: var(--cream); }
+</style>
+
+<!-- Hero -->
+<section class="nvm-story-hero">
+  <p class="nvm-story-hero__eyebrow">Our story</p>
+  <h1 class="nvm-story-hero__heading">Built on what<br>your skin actually needs</h1>
+  <p class="nvm-story-hero__sub">Handcrafted herbal skincare made in small batches in Delhi — because your skin deserves honesty, not marketing.</p>
+  <div class="nvm-gold-rule" style="margin-top:32px;"></div>
+</section>
+
+<!-- Origin / Name meaning -->
+<section class="nvm-story-origin">
+  <div class="nvm-story-origin__inner">
+    <p class="nvm-section-eyebrow">The name</p>
+    <h2 class="nvm-section-heading">Rooted in Sanskrit</h2>
+    <div class="nvm-sanskrit-box">
+      <span class="nvm-sanskrit-word">Nivam</span>
+      <span class="nvm-sanskrit-meaning">Niv · Base &amp; Foundation</span>
+    </div>
+    <p class="nvm-section-body">We named the brand after the Sanskrit root <em>Niv</em>, meaning base and foundation. Because healthy skin starts at the base — with the honest, everyday care you give it. Not the miracle product you reach for twice a year, but the clean, natural essentials you can trust every single day.</p>
+    <div class="nvm-gold-rule"></div>
+  </div>
+</section>
+
+<!-- The promise / zeros -->
+<section class="nvm-story-promise">
+  <div class="nvm-story-promise__inner">
+    <p class="nvm-section-eyebrow">What we stand for</p>
+    <h2 class="nvm-section-heading">Zero compromise</h2>
+    <p class="nvm-section-body" style="max-width:580px;margin:0 auto;">The Indian skincare market is flooded with products that promise nature but deliver chemicals. Nivam was built as the antidote. Four non-negotiables. Every single batch.</p>
+    <div class="nvm-zeros-grid">
+      <div class="nvm-zero-card">
+        <span class="nvm-zero-card__label">No</span>
+        <div class="nvm-zero-card__value">Parabens</div>
+      </div>
+      <div class="nvm-zero-card">
+        <span class="nvm-zero-card__label">No</span>
+        <div class="nvm-zero-card__value">SLS</div>
+      </div>
+      <div class="nvm-zero-card">
+        <span class="nvm-zero-card__label">No</span>
+        <div class="nvm-zero-card__value">Synthetic<br>Fragrance</div>
+      </div>
+      <div class="nvm-zero-card">
+        <span class="nvm-zero-card__label">No</span>
+        <div class="nvm-zero-card__value">BS</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Craft -->
+<section class="nvm-story-craft">
+  <div style="max-width:900px;margin:0 auto;text-align:center;">
+    <p class="nvm-section-eyebrow">How we make it</p>
+    <h2 class="nvm-section-heading">Small batch. Always honest.</h2>
+    <div class="nvm-craft-grid">
+      <div class="nvm-craft-item">
+        <span class="nvm-craft-icon">🫙</span>
+        <div class="nvm-craft-title">Made to order</div>
+        <p class="nvm-craft-desc">Every product is made after you place your order. No sitting in a warehouse for months. You receive it within days of it being crafted — fresh and at full potency.</p>
+      </div>
+      <div class="nvm-craft-item">
+        <span class="nvm-craft-icon">🌿</span>
+        <div class="nvm-craft-title">Handcrafted in Delhi</div>
+        <p class="nvm-craft-desc">Made by hand in our Delhi studio. Small batches let us maintain quality and freshness that factory production simply cannot match.</p>
+      </div>
+      <div class="nvm-craft-item">
+        <span class="nvm-craft-icon">🧪</span>
+        <div class="nvm-craft-title">Ingredient-first</div>
+        <p class="nvm-craft-desc">Every ingredient earns its place. We start with what works for Indian skin — neem, turmeric, kokum, sandalwood — then formulate every product around that.</p>
+      </div>
+    </div>
+    <div class="nvm-gold-rule" style="margin-top:48px;"></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="nvm-story-cta">
+  <h2 class="nvm-story-cta__heading">Try the difference honesty makes</h2>
+  <a href="/collections/all" class="nvm-btn-gold">Shop all products</a>
+</section>
+
+{% schema %}
+{
+  "name": "Our Story Page",
+  "tag": "section",
+  "class": "nivam-our-story"
+}
+{% endschema %}

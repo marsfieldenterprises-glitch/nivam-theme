@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "sustainability": {
+      "type": "nivam-sustainability",
+      "settings": {}
+    }
+  },
+  "order": ["sustainability"]
+}

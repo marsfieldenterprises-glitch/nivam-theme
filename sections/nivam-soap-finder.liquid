@@ -1,0 +1,485 @@
+<section class="nvm-finder section-{{ section.id }}-padding" data-nvm-finder>
+  <div class="nvm-finder__bg" aria-hidden="true">
+    <svg class="nvm-finder__leaf nvm-finder__leaf--1" width="130" height="162" viewBox="0 0 32 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M16 2 C16 2 6 10 6 20 C6 28 10 34 16 38 C22 34 26 28 26 20 C26 10 16 2 16 2Z" stroke="#B8923E" stroke-width="0.6" fill="none"/>
+      <path d="M16 38 L16 2" stroke="#B8923E" stroke-width="0.4" opacity="0.5"/>
+    </svg>
+    <svg class="nvm-finder__leaf nvm-finder__leaf--2" width="100" height="125" viewBox="0 0 32 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M16 2 C16 2 6 10 6 20 C6 28 10 34 16 38 C22 34 26 28 26 20 C26 10 16 2 16 2Z" stroke="#B8923E" stroke-width="0.6" fill="none"/>
+      <path d="M16 38 L16 2" stroke="#B8923E" stroke-width="0.4" opacity="0.5"/>
+    </svg>
+  </div>
+
+  <div class="nvm-finder__inner">
+
+    <div class="nvm-finder__head">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="nvm-finder__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="nvm-finder__heading">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      <span class="nvm-finder__rule" aria-hidden="true"></span>
+      {%- if section.settings.subtext != blank -%}
+        <p class="nvm-finder__subtext">{{ section.settings.subtext | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="nvm-finder__panel">
+      <div class="nvm-finder__stage">
+
+      <!-- STEP 1: Skin type -->
+      <div class="nvm-finder__step is-active" data-step="1">
+        <p class="nvm-finder__q">{{ section.settings.q1_label | escape }}</p>
+        <div class="nvm-finder__options">
+          <button type="button" class="nvm-finder__option" data-skin="oily">Oily / Acne-prone</button>
+          <button type="button" class="nvm-finder__option" data-skin="dry">Dry / Very dry</button>
+          <button type="button" class="nvm-finder__option" data-skin="sensitive">Dry / Sensitive</button>
+          <button type="button" class="nvm-finder__option" data-skin="dull">Dull / Brightening</button>
+        </div>
+      </div>
+
+      <!-- STEP 2: Concern -->
+      <div class="nvm-finder__step" data-step="2" hidden>
+        <p class="nvm-finder__q">{{ section.settings.q2_label | escape }}</p>
+        <div class="nvm-finder__options">
+          <button type="button" class="nvm-finder__option" data-concern="acne">Breakouts &amp; blackheads</button>
+          <button type="button" class="nvm-finder__option" data-concern="dryness">Dryness &amp; flaking</button>
+          <button type="button" class="nvm-finder__option" data-concern="redness">Redness &amp; irritation</button>
+          <button type="button" class="nvm-finder__option" data-concern="dullness">Dullness &amp; uneven tone</button>
+          <button type="button" class="nvm-finder__option" data-concern="gift">A gift for someone</button>
+        </div>
+        <button type="button" class="nvm-finder__back" data-nvm-back>&larr; Back</button>
+      </div>
+
+      <!-- RESULT -->
+      <div class="nvm-finder__step nvm-finder__result" data-step="result" hidden>
+        <p class="nvm-finder__result-eyebrow">Your match</p>
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign fp = block.settings.product
+            if fp != blank
+              assign card_img = fp.featured_image
+              assign card_title = fp.title
+              assign card_link = fp.url
+            else
+              assign card_img = block.settings.image
+              assign card_title = block.settings.title
+              assign card_link = block.settings.link
+            endif
+            assign card_link = card_link | default: '/collections/all'
+          -%}
+          <div class="nvm-finder__card" data-key="{{ block.settings.key }}" {{ block.shopify_attributes }} hidden>
+            <div class="nvm-finder__card-media">
+              {%- if card_img != blank -%}
+                {{ card_img | image_url: width: 600 | image_tag: loading: 'lazy', class: 'nvm-finder__card-img', alt: card_title }}
+              {%- else -%}
+                <div class="nvm-finder__card-placeholder"></div>
+              {%- endif -%}
+            </div>
+            <div class="nvm-finder__card-body">
+              <h3 class="nvm-finder__card-title">{{ card_title | escape }}</h3>
+              {%- if block.settings.description != blank -%}
+                <p class="nvm-finder__card-desc">{{ block.settings.description | escape }}</p>
+              {%- endif -%}
+              <a href="{{ card_link }}" class="nvm-finder__card-btn">
+                {{ block.settings.button_label | default: 'Shop this bar' | escape }}
+              </a>
+            </div>
+          </div>
+        {%- endfor -%}
+        <button type="button" class="nvm-finder__restart" data-nvm-restart>Start over</button>
+      </div>
+
+      </div><!-- /.nvm-finder__stage -->
+
+      <!-- Progress (moved to bottom) -->
+      <div class="nvm-finder__progress" data-nvm-progress aria-hidden="true">
+        <span class="nvm-finder__dot is-active" data-dot="1"></span>
+        <span class="nvm-finder__dot" data-dot="2"></span>
+        <span class="nvm-finder__dot" data-dot="result"></span>
+      </div>
+    </div><!-- /.nvm-finder__panel -->
+
+    {%- if section.settings.reassure != blank -%}
+      <p class="nvm-finder__reassure">{{ section.settings.reassure | escape }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.6 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.6 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{% stylesheet %}
+.nvm-finder {
+  background: #F6F1E7;
+  position: relative;
+  overflow: hidden;
+}
+.nvm-finder__bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.nvm-finder__leaf { position: absolute; opacity: 0.10; }
+.nvm-finder__leaf--1 { top: 4%; right: 7%; transform: rotate(20deg); }
+.nvm-finder__leaf--2 { bottom: 5%; left: 6%; transform: rotate(-28deg); }
+@media screen and (max-width: 749px) {
+  .nvm-finder__leaf { opacity: 0.06; }
+  .nvm-finder__leaf--1 { right: -20px; }
+  .nvm-finder__leaf--2 { left: -20px; }
+}
+.nvm-finder__inner {
+  position: relative;
+  z-index: 1;
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 0 24px;
+  text-align: center;
+}
+.nvm-finder__subtext {
+  font-family: 'Jost', sans-serif;
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.6;
+  color: #4A4E44;
+  max-width: 440px;
+  margin: 12px auto 0;
+}
+/* The quiz panel — gives the content structure so it doesn't float */
+.nvm-finder__panel {
+  background: #FBF8F2;
+  border: 1px solid rgba(22, 41, 26, 0.10);
+  border-radius: 16px;
+  box-shadow: 0 16px 48px rgba(22, 41, 26, 0.08);
+  padding: 28px 28px 24px;
+  margin-top: 22px;
+}
+@media screen and (max-width: 640px) {
+  .nvm-finder__panel { padding: 24px 18px 20px; }
+}
+.nvm-finder__reassure {
+  font-family: 'Jost', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: #9C8F79;
+  margin: 26px auto 0;
+}
+.nvm-finder__eyebrow {
+  font-family: 'Jost', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: #8A6D2C;
+  margin: 0 0 10px;
+}
+.nvm-finder__heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(26px, 4vw, 36px);
+  font-weight: 500;
+  color: #16291A;
+  margin: 0;
+  line-height: 1.1;
+}
+.nvm-finder__rule {
+  display: block;
+  width: 44px;
+  height: 2px;
+  background: #B8923E;
+  margin: 12px auto 0;
+}
+
+/* Progress dots */
+.nvm-finder__progress {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 32px 0 0;
+}
+.nvm-finder__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(22, 41, 26, 0.18);
+  transition: background 240ms ease, transform 240ms ease;
+}
+.nvm-finder__dot.is-active {
+  background: #B8923E;
+  transform: scale(1.25);
+}
+
+/* Steps */
+.nvm-finder__step { display: none; }
+.nvm-finder__step.is-active { display: block; animation: nvmFinderFade 320ms ease; }
+@keyframes nvmFinderFade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.nvm-finder__q {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(20px, 3vw, 26px);
+  font-weight: 500;
+  color: #16291A;
+  margin: 0 0 20px;
+  line-height: 1.2;
+}
+
+.nvm-finder__options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 420px;
+  margin: 0 auto;
+}
+.nvm-finder__option {
+  background: #F6F1E7;
+  border: 1px solid rgba(22, 41, 26, 0.14);
+  border-radius: 4px;
+  padding: 13px 20px;
+  font-family: 'Jost', sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  color: #23271F;
+  cursor: pointer;
+  transition: all 200ms cubic-bezier(0.33, 0, 0.2, 1);
+  text-align: left;
+}
+.nvm-finder__option:hover {
+  border-color: #B8923E;
+  background: #fff;
+  transform: translateX(3px);
+  box-shadow: 0 4px 14px rgba(22, 41, 26, 0.07);
+}
+
+.nvm-finder__back,
+.nvm-finder__restart {
+  background: none;
+  border: none;
+  font-family: 'Jost', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: #9C8F79;
+  cursor: pointer;
+  margin-top: 26px;
+  transition: color 200ms ease;
+}
+.nvm-finder__back:hover,
+.nvm-finder__restart:hover { color: #2D4A2D; }
+
+/* Result */
+.nvm-finder__result-eyebrow {
+  font-family: 'Jost', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: #8A6D2C;
+  margin: 0 0 20px;
+}
+.nvm-finder__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  background: #FBF8F2;
+  border: 1px solid rgba(22, 41, 26, 0.14);
+  border-radius: 14px;
+  padding: 28px;
+  max-width: 520px;
+  margin: 0 auto;
+  box-shadow: 0 8px 24px rgba(22, 41, 26, 0.08);
+}
+/* The 'hidden' attribute must beat display:flex, or all cards show */
+.nvm-finder__card[hidden] {
+  display: none !important;
+}
+@media screen and (min-width: 600px) {
+  .nvm-finder__card { flex-direction: row; text-align: left; }
+}
+.nvm-finder__card-media {
+  flex-shrink: 0;
+  width: 160px;
+  height: 160px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #E3EADE;
+}
+.nvm-finder__card-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.nvm-finder__card-placeholder { width: 100%; height: 100%; background: #E3EADE; }
+.nvm-finder__card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-weight: 500;
+  color: #16291A;
+  margin: 0 0 8px;
+  line-height: 1.15;
+}
+.nvm-finder__card-desc {
+  font-family: 'Jost', sans-serif;
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.65;
+  color: #4A4E44;
+  margin: 0 0 18px;
+}
+.nvm-finder__card-btn {
+  display: inline-block;
+  background: #2D4A2D;
+  color: #C9A961;
+  font-family: 'Jost', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 13px 28px;
+  border-radius: 2px;
+  text-decoration: none;
+  transition: all 200ms ease;
+}
+.nvm-finder__card-btn:hover {
+  background: #0E3A28;
+  color: #B8923E;
+  box-shadow: 0 6px 20px rgba(184, 146, 62, 0.22);
+}
+{% endstylesheet %}
+
+<script>
+(function () {
+  var root = document.currentScript.previousElementSibling;
+  while (root && !root.hasAttribute && root.previousElementSibling) { root = root.previousElementSibling; }
+  root = document.querySelectorAll('[data-nvm-finder]');
+  root = root[root.length - 1];
+  if (!root) return;
+
+  var answers = { skin: null, concern: null };
+
+  var concernMap = { acne: 'neem', dryness: 'kokum', redness: 'oat', dullness: 'turmeric', gift: 'kokum' };
+  var skinMap = { oily: 'neem', dry: 'kokum', sensitive: 'oat', dull: 'turmeric' };
+
+  function steps() { return root.querySelectorAll('.nvm-finder__step'); }
+  function showStep(name) {
+    steps().forEach(function (s) {
+      var match = s.getAttribute('data-step') === String(name);
+      s.hidden = !match;
+      s.classList.toggle('is-active', match);
+    });
+    root.querySelectorAll('.nvm-finder__dot').forEach(function (d) {
+      d.classList.toggle('is-active', d.getAttribute('data-dot') === String(name));
+    });
+  }
+
+  function resolve() {
+    var key;
+    if (answers.concern === 'gift') {
+      key = 'kokum'; // a gift always routes to the gift-ready bar
+    } else {
+      key = skinMap[answers.skin] || concernMap[answers.concern] || 'neem';
+    }
+    var cards = root.querySelectorAll('.nvm-finder__card');
+    var shown = false;
+    cards.forEach(function (c) {
+      var match = c.getAttribute('data-key') === key;
+      c.hidden = !match;
+      if (match) shown = true;
+    });
+    if (!shown && cards.length) { cards[0].hidden = false; }
+    showStep('result');
+  }
+
+  root.addEventListener('click', function (e) {
+    var opt = e.target.closest('.nvm-finder__option');
+    if (opt) {
+      if (opt.hasAttribute('data-skin')) {
+        answers.skin = opt.getAttribute('data-skin');
+        showStep('2');
+      } else if (opt.hasAttribute('data-concern')) {
+        answers.concern = opt.getAttribute('data-concern');
+        resolve();
+      }
+      return;
+    }
+    if (e.target.closest('[data-nvm-back]')) { showStep('1'); return; }
+    if (e.target.closest('[data-nvm-restart]')) {
+      answers = { skin: null, concern: null };
+      showStep('1');
+    }
+  });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Find Your Match",
+  "tag": "section",
+  "class": "section nvm-soap-finder-wrapper",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Find your match" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Let's find yours" },
+    { "type": "textarea", "id": "subtext", "label": "Intro subtext", "default": "Answer two quick questions and we'll match you to the Nivam bar your skin will love — in under 30 seconds." },
+    { "type": "text", "id": "q1_label", "label": "Question 1", "default": "What best describes your skin?" },
+    { "type": "text", "id": "q2_label", "label": "Question 2", "default": "What's your main concern?" },
+    { "type": "text", "id": "reassure", "label": "Reassurance line", "default": "Made to order in Delhi · Free delivery over ₹499 · Cash on delivery available" },
+    { "type": "header", "content": "Section padding" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Padding top", "default": 44 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Padding bottom", "default": 56 }
+  ],
+  "blocks": [
+    {
+      "type": "result",
+      "name": "Result bar",
+      "settings": [
+        {
+          "type": "select",
+          "id": "key",
+          "label": "Maps to answer",
+          "info": "Which quiz outcome shows this result.",
+          "options": [
+            { "value": "neem", "label": "Oily / Acne (Neem)" },
+            { "value": "kokum", "label": "Dry / Gift (Kokum)" },
+            { "value": "oat", "label": "Sensitive (Oat)" },
+            { "value": "turmeric", "label": "Dull / Brightening (Turmeric)" }
+          ],
+          "default": "neem"
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product",
+          "info": "Pick the product — its image, name & link fill in automatically."
+        },
+        { "type": "textarea", "id": "description", "label": "Why this bar", "default": "Antibacterial neem and tulsi clear breakouts and control oil — your everyday bar for clearer skin." },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop this bar" },
+        { "type": "header", "content": "Fallback (only used if no product is picked above)" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "title", "label": "Name" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Find Your Match",
+      "blocks": [
+        { "type": "result", "settings": { "key": "neem", "title": "Neem & Tulsi Bar", "description": "Antibacterial neem and tulsi clear breakouts and control oil — your everyday bar for clearer skin.", "button_label": "Shop this bar" } },
+        { "type": "result", "settings": { "key": "kokum", "title": "Kokum Butter & Rose Nourish Bar", "description": "Rich kokum butter deeply nourishes and softens very dry skin — also our most gift-ready bar.", "button_label": "Shop this bar" } },
+        { "type": "result", "settings": { "key": "oat", "title": "Oat & Honey Calm Bar", "description": "Fragrance-free oat and honey calm redness and soothe sensitive, reactive skin.", "button_label": "Shop this bar" } },
+        { "type": "result", "settings": { "key": "turmeric", "title": "Turmeric & Coconut Milk Glow Bar", "description": "Turmeric brightens and evens tone while coconut milk restores a natural glow.", "button_label": "Shop this bar" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

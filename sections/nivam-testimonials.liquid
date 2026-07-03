@@ -1,0 +1,118 @@
+<section class="nivam-testimonials">
+  <div class="page-width">
+    {%- if section.settings.eyebrow != blank or section.settings.heading != blank -%}
+      <div class="nivam-testimonials__header">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="nivam-section-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="nivam-testimonials__title">{{ section.settings.heading | escape }}</h2>
+          <span class="nivam-gold-rule" aria-hidden="true"></span>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+    {%- unless section.blocks == empty -%}
+      <ul class="nivam-testimonials__grid" role="list">
+        {%- for block in section.blocks -%}
+          <li class="nivam-testimonials__item" {{ block.shopify_attributes }}>
+            {%- if block.settings.rating > 0 -%}
+              <div class="nivam-testimonials__stars" aria-label="{{ block.settings.rating }} out of 5 stars" role="img">
+                {%- for i in (1..block.settings.rating) -%}<span class="nivam-star" aria-hidden="true">★</span>{%- endfor -%}
+              </div>
+            {%- endif -%}
+            {%- if block.settings.quote != blank -%}
+              <blockquote class="nivam-testimonials__quote">
+                <p>{{ block.settings.quote | escape }}</p>
+              </blockquote>
+            {%- endif -%}
+            {%- if block.settings.author != blank -%}
+              <cite class="nivam-testimonials__author">— {{ block.settings.author | escape }}</cite>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endunless -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow text",
+      "default": "What our customers say"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Real skin, real results"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "Star rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote",
+          "default": "A beautiful bar of soap that has transformed my skincare routine."
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Customer name",
+          "default": "Happy customer"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonials",
+      "blocks": [
+        {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "I have sensitive skin and have tried everything. The Rice & Honey Calm Bar is the only soap that doesn't irritate my skin at all.",
+            "author": "Priya S., Mumbai"
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "The Neem & Lemon Peel bar has completely cleared my breakouts. Three weeks in and my skin looks the best it has in years.",
+            "author": "Arjun K., Bangalore"
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "Finally a soap that smells like real sandalwood and not a perfume lab. The Sandalwood & Saffron bar is my new everyday luxury.",
+            "author": "Meera T., Delhi"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

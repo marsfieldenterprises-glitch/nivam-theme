@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "coming-soon": {
+      "type": "nivam-coming-soon",
+      "settings": {}
+    }
+  },
+  "order": ["coming-soon"]
+}

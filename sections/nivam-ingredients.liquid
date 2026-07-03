@@ -1,0 +1,176 @@
+<style>
+.nvm-ing-hero {
+  background: var(--forest-deep);
+  padding: 72px 24px;
+  text-align: center;
+}
+.nvm-ing-hero__eyebrow { font-family:'Jost',sans-serif; font-size:11px; font-weight:500; text-transform:uppercase; letter-spacing:0.22em; color:var(--gold-soft); margin-bottom:16px; }
+.nvm-ing-hero__heading { font-family:'Cormorant Garamond',serif; font-size:clamp(36px,7vw,58px); font-weight:500; color:var(--cream); line-height:1.1; margin-bottom:20px; }
+.nvm-ing-hero__sub { font-family:'Jost',sans-serif; font-size:15px; font-weight:300; color:rgba(246,241,231,0.70); max-width:500px; margin:0 auto; line-height:1.7; }
+
+.nvm-ing-philosophy { background:var(--cream); padding:64px 24px; text-align:center; }
+.nvm-ing-philosophy__inner { max-width:700px; margin:0 auto; }
+
+.nvm-ingredients-grid-section { background:var(--linen); padding:64px 24px; }
+.nvm-ingredients-grid-section__inner { max-width:960px; margin:0 auto; }
+.nvm-ingredients-grid {
+  display:grid;
+  grid-template-columns:1fr;
+  gap:20px;
+  margin-top:40px;
+}
+@media (min-width:600px) { .nvm-ingredients-grid { grid-template-columns:repeat(2,1fr); } }
+@media (min-width:900px) { .nvm-ingredients-grid { grid-template-columns:repeat(3,1fr); } }
+.nvm-ing-card {
+  background:var(--ivory);
+  border:1px solid var(--border);
+  border-radius:var(--r-md);
+  padding:28px 24px;
+}
+.nvm-ing-card__name {
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;
+  font-weight:500;
+  color:var(--forest-ink);
+  margin-bottom:6px;
+}
+.nvm-ing-card__skin {
+  font-family:'Jost',sans-serif;
+  font-size:10px;
+  font-weight:500;
+  text-transform:uppercase;
+  letter-spacing:0.14em;
+  color:var(--gold-deep);
+  margin-bottom:12px;
+}
+.nvm-ing-card__desc {
+  font-family:'Jost',sans-serif;
+  font-size:13px;
+  font-weight:300;
+  color:var(--ink-soft);
+  line-height:1.65;
+}
+.nvm-never-section { background:var(--forest-deep); padding:64px 24px; text-align:center; }
+.nvm-never-section__inner { max-width:800px; margin:0 auto; }
+.nvm-never-heading { font-family:'Cormorant Garamond',serif; font-size:clamp(28px,5vw,40px); font-weight:500; color:var(--cream); margin-bottom:40px; }
+.nvm-never-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:16px;
+  text-align:left;
+}
+@media (min-width:750px) { .nvm-never-grid { grid-template-columns:repeat(4,1fr); } }
+.nvm-never-item {
+  background:rgba(246,241,231,0.07);
+  border:1px solid rgba(246,241,231,0.14);
+  border-radius:var(--r-sm);
+  padding:20px 16px;
+}
+.nvm-never-item__x {
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;
+  color:var(--gold);
+  margin-bottom:8px;
+  display:block;
+}
+.nvm-never-item__name {
+  font-family:'Jost',sans-serif;
+  font-size:12px;
+  font-weight:500;
+  color:var(--cream);
+  margin-bottom:6px;
+}
+.nvm-never-item__why {
+  font-family:'Jost',sans-serif;
+  font-size:11px;
+  font-weight:300;
+  color:rgba(246,241,231,0.60);
+  line-height:1.5;
+}
+</style>
+
+<section class="nvm-ing-hero">
+  <p class="nvm-ing-hero__eyebrow">Ingredients</p>
+  <h1 class="nvm-ing-hero__heading">Every ingredient<br>earns its place</h1>
+  <p class="nvm-ing-hero__sub">We don't use ingredients to fill a label. We use them because they work — tested by centuries of Ayurvedic tradition and modern skin science.</p>
+</section>
+
+<section class="nvm-ing-philosophy">
+  <div class="nvm-ing-philosophy__inner">
+    <p class="nvm-section-eyebrow">Our philosophy</p>
+    <h2 class="nvm-section-heading">Indian skin. Indian ingredients.</h2>
+    <p class="nvm-section-body">Indian skin has specific needs — humidity, pollution, hard water, and sun exposure that most Western skincare brands simply don't design for. We start with ingredients that have been used on Indian skin for generations, then validate them with science. The result is skincare that actually works here, not just in a lab in Paris.</p>
+    <div class="nvm-gold-rule"></div>
+  </div>
+</section>
+
+<section class="nvm-ingredients-grid-section">
+  <div class="nvm-ingredients-grid-section__inner">
+    <p class="nvm-section-eyebrow" style="text-align:center;">What goes in</p>
+    <h2 class="nvm-section-heading" style="text-align:center;">Our hero ingredients</h2>
+    <div class="nvm-ingredients-grid">
+      <div class="nvm-ing-card">
+        <div class="nvm-ing-card__name">Neem</div>
+        <div class="nvm-ing-card__skin">Oily · Acne-prone</div>
+        <p class="nvm-ing-card__desc">A natural antibacterial and antifungal known to fight acne-causing bacteria, reduce inflammation, and unclog pores. One of Ayurveda's most trusted skin herbs.</p>
+      </div>
+      <div class="nvm-ing-card">
+        <div class="nvm-ing-card__name">Turmeric</div>
+        <div class="nvm-ing-card__skin">All skin · Brightening</div>
+        <p class="nvm-ing-card__desc">Curcumin in turmeric inhibits melanin production, fades dark spots, and gives skin a visible glow. Used in Indian beauty rituals for over 4,000 years.</p>
+      </div>
+      <div class="nvm-ing-card">
+        <div class="nvm-ing-card__name">Kokum Butter</div>
+        <div class="nvm-ing-card__skin">Dry · Very dry skin</div>
+        <p class="nvm-ing-card__desc">Non-comedogenic and deeply nourishing. Kokum butter melts at skin temperature, absorbs without greasiness, and repairs the skin barrier effectively.</p>
+      </div>
+      <div class="nvm-ing-card">
+        <div class="nvm-ing-card__name">Activated Charcoal</div>
+        <div class="nvm-ing-card__skin">Oily · Deep cleansing</div>
+        <p class="nvm-ing-card__desc">Magnetically draws out impurities, toxins, and excess oil from deep within pores. Ideal for urban skin exposed to pollution daily.</p>
+      </div>
+      <div class="nvm-ing-card">
+        <div class="nvm-ing-card__name">Sandalwood</div>
+        <div class="nvm-ing-card__skin">All skin · Sensitive</div>
+        <p class="nvm-ing-card__desc">Anti-inflammatory and cooling. Sandalwood calms redness, evens skin tone, and has a naturally soothing scent — without synthetic fragrance.</p>
+      </div>
+      <div class="nvm-ing-card">
+        <div class="nvm-ing-card__name">Multani Mitti</div>
+        <div class="nvm-ing-card__skin">Oily · Combination</div>
+        <p class="nvm-ing-card__desc">Fuller's earth has exceptional oil-absorbing properties. Cooling, detoxifying, and pore-tightening — especially effective in summer months.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="nvm-never-section">
+  <div class="nvm-never-section__inner">
+    <h2 class="nvm-never-heading">What you will never find in a Nivam product</h2>
+    <div class="nvm-never-grid">
+      <div class="nvm-never-item">
+        <span class="nvm-never-item__x">✕</span>
+        <div class="nvm-never-item__name">Parabens</div>
+        <p class="nvm-never-item__why">Synthetic preservatives linked to hormone disruption. We use natural alternatives.</p>
+      </div>
+      <div class="nvm-never-item">
+        <span class="nvm-never-item__x">✕</span>
+        <div class="nvm-never-item__name">SLS / SLES</div>
+        <p class="nvm-never-item__why">Harsh sulphate surfactants that strip skin's natural oils and damage the moisture barrier.</p>
+      </div>
+      <div class="nvm-never-item">
+        <span class="nvm-never-item__x">✕</span>
+        <div class="nvm-never-item__name">Synthetic Fragrance</div>
+        <p class="nvm-never-item__why">Often made from hundreds of undisclosed chemicals. A top trigger for sensitive skin reactions.</p>
+      </div>
+      <div class="nvm-never-item">
+        <span class="nvm-never-item__x">✕</span>
+        <div class="nvm-never-item__name">Artificial Colour</div>
+        <p class="nvm-never-item__why">Dyes that look good in marketing but serve no skin benefit. Our colours come from the ingredients themselves.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Ingredients Page", "tag": "section", "class": "nivam-ingredients" }
+{% endschema %}

@@ -1,0 +1,85 @@
+<style>
+.nvm-sust-pillar-grid {
+  display:grid; grid-template-columns:1fr; gap:24px; margin-top:40px;
+}
+@media (min-width:750px) { .nvm-sust-pillar-grid { grid-template-columns:repeat(2,1fr); } }
+.nvm-sust-pillar {
+  background:var(--ivory); border:1px solid var(--border);
+  border-radius:var(--r-md); padding:32px 28px;
+  border-left:3px solid var(--gold);
+}
+.nvm-sust-pillar__icon { font-size:26px; margin-bottom:14px; display:block; }
+.nvm-sust-pillar__title { font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:500; color:var(--forest-ink); margin-bottom:10px; }
+.nvm-sust-pillar__desc { font-family:'Jost',sans-serif; font-size:13px; font-weight:300; color:var(--ink-soft); line-height:1.7; }
+.nvm-sust-stat-row { background:var(--forest-deep); padding:56px 24px; }
+.nvm-sust-stat-row__inner { max-width:800px; margin:0 auto; display:grid; grid-template-columns:repeat(2,1fr); gap:24px; text-align:center; }
+@media (min-width:600px) { .nvm-sust-stat-row__inner { grid-template-columns:repeat(3,1fr); } }
+.nvm-stat__number { font-family:'Cormorant Garamond',serif; font-size:48px; font-weight:500; color:var(--gold-soft); display:block; line-height:1; }
+.nvm-stat__label { font-family:'Jost',sans-serif; font-size:11px; font-weight:400; color:rgba(246,241,231,0.65); text-transform:uppercase; letter-spacing:0.1em; margin-top:8px; display:block; }
+</style>
+
+<section class="nvm-policy-hero">
+  <p class="nvm-ing-hero__eyebrow">Sustainability</p>
+  <h1 class="nvm-policy-hero__heading">Responsible by design</h1>
+  <p class="nvm-policy-hero__sub">Sustainability isn't a badge we wear for marketing. It's built into how we make every single product.</p>
+</section>
+
+<section class="nvm-sust-stat-row">
+  <div class="nvm-sust-stat-row__inner">
+    <div>
+      <span class="nvm-stat__number">0</span>
+      <span class="nvm-stat__label">Synthetic chemicals</span>
+    </div>
+    <div>
+      <span class="nvm-stat__number">100%</span>
+      <span class="nvm-stat__label">Made to order</span>
+    </div>
+    <div>
+      <span class="nvm-stat__number">Small</span>
+      <span class="nvm-stat__label">Batch always</span>
+    </div>
+  </div>
+</section>
+
+<section class="nvm-policy-body" style="background:var(--linen);">
+  <div class="nvm-policy-body__inner">
+    <p class="nvm-section-eyebrow" style="text-align:center;">Our commitments</p>
+    <h2 class="nvm-section-heading" style="text-align:center;">How we try to do right</h2>
+    <div class="nvm-sust-pillar-grid">
+      <div class="nvm-sust-pillar">
+        <span class="nvm-sust-pillar__icon">🫙</span>
+        <div class="nvm-sust-pillar__title">Made to order — zero excess</div>
+        <p class="nvm-sust-pillar__desc">We produce nothing until an order is placed. This means zero unsold stock, zero waste from overproduction, and a fresher product for you. It's the opposite of how most skincare brands work.</p>
+      </div>
+      <div class="nvm-sust-pillar">
+        <span class="nvm-sust-pillar__icon">🌿</span>
+        <div class="nvm-sust-pillar__title">Natural, biodegradable ingredients</div>
+        <p class="nvm-sust-pillar__desc">Every ingredient in a Nivam product is plant-derived and biodegradable. When it washes off, it goes down the drain without leaving synthetic chemical residue in the water system.</p>
+      </div>
+      <div class="nvm-sust-pillar">
+        <span class="nvm-sust-pillar__icon">📦</span>
+        <div class="nvm-sust-pillar__title">Minimal packaging</div>
+        <p class="nvm-sust-pillar__desc">Our products come in minimal, recyclable packaging. No plastic wrapping, no excessive boxes. Just the product, a paper wrap, and the information you need. We're continually working to reduce packaging further.</p>
+      </div>
+      <div class="nvm-sust-pillar">
+        <span class="nvm-sust-pillar__icon">🏠</span>
+        <div class="nvm-sust-pillar__title">Handmade in a small studio</div>
+        <p class="nvm-sust-pillar__desc">Small-scale, handcrafted production has a dramatically lower carbon footprint than factory manufacturing. We keep it small on purpose — it keeps quality high and our environmental impact low.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="nvm-policy-body">
+  <div class="nvm-policy-body__inner">
+    <div class="nvm-policy-block">
+      <h2 class="nvm-policy-block__heading">Where we're still working</h2>
+      <p>We believe in transparency — including about what we haven't perfected yet. Shipping still generates carbon. Some of our packaging materials still have room for improvement. We're actively researching compostable packaging and a carbon offset programme.</p>
+      <p>We'd rather be honest about our limitations than make sweeping claims we can't fully back up.</p>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Sustainability Page", "tag": "section", "class": "nivam-sustainability" }
+{% endschema %}

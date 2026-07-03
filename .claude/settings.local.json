@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Get-ChildItem -Path \"D:\\\\New Business Data\\\\Nivam\\\\nivam-theme\" -Recurse -File)",
+      "Bash(Select-Object -ExpandProperty FullName)",
+      "Bash(Sort-Object)",
+      "WebSearch",
+      "PowerShell(shopify version)",
+      "PowerShell(shopify app create --help)"
+    ]
+  }
+}

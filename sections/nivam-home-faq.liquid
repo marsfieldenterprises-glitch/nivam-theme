@@ -1,0 +1,219 @@
+<section class="nivam-hfaq section-{{ section.id }}-padding">
+  <div class="nivam-hfaq__inner">
+    <div class="nivam-hfaq__head">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="nivam-hfaq__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="nivam-hfaq__heading">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      <span class="nivam-hfaq__rule" aria-hidden="true"></span>
+    </div>
+
+    <div class="nivam-hfaq__list">
+      {%- for block in section.blocks -%}
+        <details class="nivam-hfaq__item" {{ block.shopify_attributes }}{% if forloop.first and section.settings.open_first %} open{% endif %}>
+          <summary class="nivam-hfaq__q">
+            <span>{{ block.settings.question | escape }}</span>
+            <span class="nivam-hfaq__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="nivam-hfaq__a rte">{{ block.settings.answer }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+
+    {%- if section.settings.show_cta and section.settings.cta_label != blank -%}
+      <div class="nivam-hfaq__cta">
+        <span class="nivam-hfaq__cta-text">{{ section.settings.cta_text | escape }}</span>
+        <a href="{{ section.settings.cta_link | default: '/pages/faq' }}" class="nivam-hfaq__cta-link">{{ section.settings.cta_label | escape }}</a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.6 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.6 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- if section.blocks.size > 0 -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {%- for block in section.blocks -%}
+          {
+            "@type": "Question",
+            "name": {{ block.settings.question | json }},
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": {{ block.settings.answer | strip_html | strip_newlines | json }}
+            }
+          }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Nivam Home FAQ",
+  "tag": "section",
+  "class": "section nivam-hfaq-wrapper",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Good to know"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Questions, answered"
+    },
+    {
+      "type": "checkbox",
+      "id": "open_first",
+      "label": "Open first question by default",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Footer link"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cta",
+      "label": "Show 'more questions' link",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "CTA text",
+      "default": "Still have a question?"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "CTA link label",
+      "default": "See all FAQs"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "CTA link"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 72
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq_item",
+      "name": "Q&A",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "Your question here?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>Your answer here.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Nivam Home FAQ",
+      "settings": {
+        "eyebrow": "Good to know",
+        "heading": "Questions, answered"
+      },
+      "blocks": [
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "How long until my order is dispatched?",
+            "answer": "<p>Because everything is handmade to order, we craft your products fresh after you place your order. This takes 5–7 business days before dispatch. It's a little longer than mass-produced brands — but you receive something made specifically for you, at full freshness.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "What is the shelf life of your products?",
+            "answer": "<p>Because our products are free from synthetic preservatives, we recommend using them within 6 months of delivery for best results. Store them in a cool, dry place, and keep bars on a well-drained dish between uses to help them last longer.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Do you ship across India?",
+            "answer": "<p>Yes — we ship to all serviceable pin codes across India. After dispatch, delivery typically takes 2–3 days in metro cities and 3–5 days elsewhere. Complimentary delivery on all orders above ₹499.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Do you offer Cash on Delivery?",
+            "answer": "<p>Yes, Cash on Delivery is available across India. Prefer to prepay? Enjoy an extra 5% off on all prepaid orders.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "What's in your products — are they really natural?",
+            "answer": "<p>Every product is made from natural, herbal ingredients — real botanicals rooted in Indian tradition. No parabens, no SLS, no synthetic fragrance. The full ingredient list is on every product page, with nothing hidden.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Are your products suitable for sensitive skin?",
+            "answer": "<p>Most of our range is formulated to be gentle. If you have a known allergy, please check the full ingredient list on the product page first. For very reactive skin, our fragrance-free options are the safest place to start.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

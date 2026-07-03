@@ -1,0 +1,235 @@
+<section class="nivam-founder section-{{ section.id }}-padding nivam-founder--img-{{ section.settings.image_position }}">
+  <div class="page-width">
+    <div class="nivam-founder__grid">
+
+      <div class="nivam-founder__media-col">
+        <div class="nivam-founder__media{% if section.settings.image == blank %} nivam-founder__media--placeholder{% endif %}">
+          {%- if section.settings.image != blank -%}
+            {{
+              section.settings.image
+              | image_url: width: 900
+              | image_tag:
+                loading: 'lazy',
+                widths: '450, 675, 900',
+                sizes: '(min-width: 750px) 45vw, 100vw',
+                class: 'nivam-founder__img',
+                alt: section.settings.image.alt | default: section.settings.heading
+            }}
+          {%- else -%}
+            <span class="nivam-founder__media-note">Add founder / atelier photo</span>
+          {%- endif -%}
+          {%- if section.settings.badge_text != blank -%}
+            <span class="nivam-founder__badge">{{ section.settings.badge_text | escape }}</span>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <div class="nivam-founder__content-col">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="nivam-founder__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="nivam-founder__heading">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+        <span class="nivam-founder__rule"></span>
+
+        {%- if section.settings.story != blank -%}
+          <div class="nivam-founder__story rte">{{ section.settings.story }}</div>
+        {%- endif -%}
+
+        {%- if section.settings.signature != blank -%}
+          <p class="nivam-founder__signature">{{ section.settings.signature | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.signature_role != blank -%}
+          <p class="nivam-founder__signature-role">{{ section.settings.signature_role | escape }}</p>
+        {%- endif -%}
+
+        {%- if section.blocks.size > 0 -%}
+          <ul class="nivam-founder__pillars" role="list">
+            {%- for block in section.blocks -%}
+              <li class="nivam-founder__pillar" {{ block.shopify_attributes }}>
+                <span class="nivam-founder__pillar-icon" aria-hidden="true">
+                  {%- case block.settings.icon -%}
+                    {%- when 'leaf' -%}
+                      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19C3 11 9 4 19 3c1 10-6 16-14 16z"/><path d="M3 19c4-4 8-7 12-9"/></svg>
+                    {%- when 'hand' -%}
+                      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11V5.5a1.5 1.5 0 0 1 3 0V10m0-.5V4.5a1.5 1.5 0 0 1 3 0V10m0-.5V6a1.5 1.5 0 0 1 3 0v6c0 4-2.5 7-6.5 7S6 16.5 6 13l-2-2.2a1.5 1.5 0 0 1 2.2-2z"/></svg>
+                    {%- when 'clock' -%}
+                      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8.5"/><path d="M11 6.5V11l3 2"/></svg>
+                    {%- else -%}
+                      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8.5"/><path d="M7 11l2.8 2.8L15 8"/></svg>
+                  {%- endcase -%}
+                </span>
+                <span class="nivam-founder__pillar-text">
+                  <span class="nivam-founder__pillar-title">{{ block.settings.title | escape }}</span>
+                  {%- if block.settings.text != blank -%}
+                    <span class="nivam-founder__pillar-desc">{{ block.settings.text | escape }}</span>
+                  {%- endif -%}
+                </span>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+
+        {%- if section.settings.button_label != blank -%}
+          <a href="{{ section.settings.button_link | default: '#' }}" class="nivam-founder__btn">
+            {{ section.settings.button_label | escape }}
+          </a>
+        {%- endif -%}
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.6 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.6 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{% schema %}
+{
+  "name": "Nivam Founder Story",
+  "tag": "section",
+  "class": "section nivam-founder-wrapper",
+  "max_blocks": 3,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Founder / atelier photo"
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Image badge (optional)",
+      "default": "Made to order in Delhi"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image position (desktop)",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Our story"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Made to order in Delhi"
+    },
+    {
+      "type": "richtext",
+      "id": "story",
+      "label": "Founder story",
+      "default": "<p>I never set out to start a cosmetics company. I set out to fix a problem I could not ignore.</p><p>Years ago, standing in my kitchen in Delhi, I read the label on a 'natural' skincare product I had just bought — and found parabens, SLS, and synthetic fragrance hiding behind the word organic. If something that simple could mislead me, what was in everything else on my shelf?</p><p>So I began making my own. Soap first, because it is what we all touch every single day — then scrubs, and the everyday essentials that follow, because clean, honest care should not stop at one product. Every Nivam formula begins the same way: real botanicals rooted in Indian tradition, gentle on your skin, and nothing I could not explain to my own family.</p><p>Today, Nivam Organics is a small-batch herbal skincare studio in Delhi. Every product is still handcrafted and made to order — we never mass-produce, and nothing sits on a warehouse shelf slowly losing its potency. When you place an order, we make it fresh. That is slower, it is harder, and it is exactly the point.</p><p>This is clean beauty the way it was always meant to be: made by people, from ingredients you can actually trust, for skin that deserves better.</p>"
+    },
+    {
+      "type": "text",
+      "id": "signature",
+      "label": "Signature name",
+      "default": "Harish Singh"
+    },
+    {
+      "type": "text",
+      "id": "signature_role",
+      "label": "Signature role",
+      "default": "Founder, Nivam Organics"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Read our full story"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 72
+    }
+  ],
+  "blocks": [
+    {
+      "type": "pillar",
+      "name": "Brand pillar",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "clock", "label": "Clock (made to order)" },
+            { "value": "hand", "label": "Hand (handcrafted)" },
+            { "value": "leaf", "label": "Leaf (clean)" },
+            { "value": "check", "label": "Check" }
+          ],
+          "default": "clock"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Made to order"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Description",
+          "default": "Crafted fresh after you order — never mass-produced."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Nivam Founder Story",
+      "blocks": [
+        { "type": "pillar", "settings": { "icon": "clock", "title": "Made to order", "text": "Crafted fresh after you order — never mass-produced." } },
+        { "type": "pillar", "settings": { "icon": "hand", "title": "Handcrafted in Delhi", "text": "Small batches, made by hand, not machines." } },
+        { "type": "pillar", "settings": { "icon": "leaf", "title": "Zero compromise", "text": "No parabens. No SLS. No synthetic fragrance." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

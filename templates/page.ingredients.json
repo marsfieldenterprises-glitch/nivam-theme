@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "ingredients": {
+      "type": "nivam-ingredients",
+      "settings": {}
+    }
+  },
+  "order": ["ingredients"]
+}

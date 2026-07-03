@@ -1,0 +1,50 @@
+{% comment %}
+  NIVAM LOGO SNIPPET — snippets/nivam-logo.liquid
+
+  HOW TO USE:
+  Wherever you need the Nivam logo in your theme, add:
+    {% render 'nivam-logo' %}
+
+  TO CHANGE THE LOGO LATER:
+  Edit only this one file. The change will appear everywhere
+  the logo is rendered — header, email templates, etc.
+
+  CURRENT LOGO: SVG wordmark "NIVAM" with botanical leaf icon
+  LOGO TYPE: SVG inline (scales perfectly at any size, no pixelation)
+{% endcomment %}
+
+<a href="{{ routes.root_url }}" class="nvm-logo" aria-label="Nivam — return to homepage">
+  <svg
+    class="nvm-logo__svg"
+    width="120"
+    height="48"
+    viewBox="0 0 120 48"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+  >
+    <!-- Botanical leaf mark above wordmark -->
+    <path
+      d="M60 2 C60 2 54 7 54 13 C54 18 57 22 60 24 C63 22 66 18 66 13 C66 7 60 2 60 2Z"
+      stroke="#2D4A2D"
+      stroke-width="0.7"
+      fill="none"
+    />
+    <line x1="60" y1="2" x2="60" y2="24" stroke="#2D4A2D" stroke-width="0.4" opacity="0.4"/>
+    <line x1="60" y1="10" x2="55" y2="14" stroke="#2D4A2D" stroke-width="0.35" opacity="0.45" stroke-linecap="round"/>
+    <line x1="60" y1="10" x2="65" y2="14" stroke="#2D4A2D" stroke-width="0.35" opacity="0.45" stroke-linecap="round"/>
+
+    <!-- NIVAM wordmark -->
+    <text
+      x="60"
+      y="40"
+      font-family="'Cormorant Garamond', Georgia, serif"
+      font-size="16"
+      font-weight="500"
+      fill="#16291A"
+      letter-spacing="6"
+      text-anchor="middle"
+      dominant-baseline="auto"
+    >NIVAM</text>
+  </svg>
+</a>
